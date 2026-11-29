@@ -72,8 +72,8 @@ MEETING_NAMES = {
     "minzhou": "岷州会议（中共中央西北局会议）",
     "xian": "西安事变后的中央政治局会议",
 }
-LINE_TAG = {"quote": "剧", "summary": "纪要", "history": "史料"}
-LINE_CLASS = {"quote": "quote", "summary": "summary", "history": "history"}
+LINE_TAG = {"quote": "剧", "summary": "纪要", "scene": "场面", "history": "史料"}
+LINE_CLASS = {"quote": "quote", "summary": "summary", "scene": "scene", "history": "history"}
 
 _cache = {}
 TRANSCRIPT_B64 = ""
@@ -151,7 +151,7 @@ def render_detail(c):
         after = f'<div class="screen-after"><b>会后</b>{esc(c["scene"][-1])}</div>'
     return f'''<div class="screen">
   <div class="screen-meta"><span>{esc(c["ep_label"])}</span><span>{esc(c["date"])}</span><span>{esc(c["place"])}</span></div>
-  <p class="screen-hint">按会议进程整理的发言纪要 · 非逐字台本</p>
+  <p class="screen-hint">按会议进程整理的逐场明细 · 发言为剧情转述，非逐字台本</p>
   <div class="screen-context"><b>剧情</b>{esc(c["scene"][0])}</div>
   <div class="screen-lines">{''.join(rows)}</div>
   {after}
@@ -327,8 +327,8 @@ def render_chapter(c, prev_c, next_c):
         next_link = f'<a class="next" href="#{next_c["id"]}"><span>下一场</span>{next_c["no"]} · {esc(next_c["name"])}</a>'
     cid = c["id"]
     tabs = f'''<div class="t-tabs" role="tablist" aria-label="台词视图">
-      <button class="t-tab is-active" type="button" role="tab" id="tab-{cid}-summary" aria-controls="pane-{cid}-summary" aria-selected="true" data-tab="summary">台词纪要</button>
-      <button class="t-tab" type="button" role="tab" id="tab-{cid}-detail" aria-controls="pane-{cid}-detail" aria-selected="false" tabindex="-1" data-tab="detail">台词明细</button>
+      <button class="t-tab is-active" type="button" role="tab" id="tab-{cid}-detail" aria-controls="pane-{cid}-detail" aria-selected="true" data-tab="detail">逐场明细</button>
+      <button class="t-tab" type="button" role="tab" id="tab-{cid}-summary" aria-controls="pane-{cid}-summary" aria-selected="false" tabindex="-1" data-tab="summary">台词纪要</button>
     </div>'''
     return f'''<section class="chapter" id="{cid}">
   <div class="wrap">
@@ -344,14 +344,14 @@ def render_chapter(c, prev_c, next_c):
     <div class="scene reveal">{scene}</div>
     <div class="transcript reveal" data-transcript>
       <div class="t-head">
-        <div class="t-title"><h3>台词 · TRANSCRIPT</h3><span>剧=剧集原话 · 纪要=发言要点 · 史料=党史引文</span></div>
+        <div class="t-title"><h3>台词 · TRANSCRIPT</h3><span>剧=剧集原话 · 纪要=发言转述 · 场面=镜头动作 · 史料=党史引文</span></div>
         {tabs}
       </div>
-      <div class="t-pane is-active" id="pane-{cid}-summary" data-pane="summary" role="tabpanel" aria-labelledby="tab-{cid}-summary">
-        <div class="t-body">{''.join(lines)}</div>
-      </div>
-      <div class="t-pane" id="pane-{cid}-detail" data-pane="detail" role="tabpanel" aria-labelledby="tab-{cid}-detail" hidden>
+      <div class="t-pane is-active" id="pane-{cid}-detail" data-pane="detail" role="tabpanel" aria-labelledby="tab-{cid}-detail">
         {render_detail(c)}
+      </div>
+      <div class="t-pane" id="pane-{cid}-summary" data-pane="summary" role="tabpanel" aria-labelledby="tab-{cid}-summary" hidden>
+        <div class="t-body">{''.join(lines)}</div>
       </div>
     </div>
     <div class="gallery {gclass} reveal">{gallery}</div>
@@ -446,7 +446,7 @@ def render_sources():
     <div class="method">
       <h3>整理方法</h3>
       <p>先按六十集分集剧情逐集标出会议场景，确定“第几集、谁在场、争论什么”；再用剧照字幕核对关键台词；最后用党史资料核对会议时间、地点、参会人与决议。三者不一致时，以史实为准，并在“史实坐标”中注明。</p>
-      <p>台词分三类：带引号并标“剧”的，是分集剧情或剧照字幕中出现的剧集原话；标“纪要”的，是按剧情整理的发言要点；标“史料”的，引自党史文献。剧集台本未公开，逐字台词请以剧集为准。</p>
+      <p>台词分四类：带引号并标“剧”的，是分集剧情或剧照字幕中出现的剧集原话；标“纪要”的，是按剧情整理的发言转述；标“场面”的，是镜头里的动作与场面；标“史料”的，引自党史文献。剧集台本未公开，逐字台词请以剧集为准。</p>
       <p>部分会议在剧中只有一两句台词或一个过场，档案卡中的“在场”按史实补全；剧集为文艺创作，人物、台词与细节有艺术加工。若你手上有剧集字幕或更准确的资料，这份文档可以继续校对。</p>
     </div>
     <p class="disclaimer">{esc(SOURCE_NOTE)}</p>
@@ -548,10 +548,10 @@ def render_transcript_doc():
     <p class="cover-kicker">THE GREAT LONG MARCH · TRANSCRIPT · 1934—1937</p>
     <h1>伟大的长征</h1>
     <h2>会议台词明细</h2>
-    <p class="cover-lead">二十四场会议，按剧中时间顺序整理。每一场保留会议档案、会议进程、逐条发言与会议决定；{DETAIL_COUNT} 段发言按报告、交锋、表决和会后展开。纯文字排版，不含剧照，便于阅读、打印与引用。</p>
+    <p class="cover-lead">二十四场会议，按剧中时间顺序整理。每一场保留会议档案、会议进程、逐条发言与会议决定；{DETAIL_COUNT} 条逐场明细按报告、交锋、表决和会后展开。纯文字排版，不含剧照，便于阅读、打印与引用。</p>
     <div class="cover-meta">
       <span><b>24</b> 场会议</span>
-      <span><b>{DETAIL_COUNT}</b> 段发言</span>
+      <span><b>{DETAIL_COUNT}</b> 条明细</span>
       <span><b>60</b> 集剧集</span>
       <span><b>1934.1—1937.1</b></span>
       <span>整理于 {esc(META["compiled"])}</span>
@@ -565,7 +565,7 @@ def render_transcript_doc():
 
   <nav class="toc" id="toc">
     <h2>目录</h2>
-    <p>点击任意一场，跳到该场明细。文中“剧”为剧集原话，“纪要”为按会议进程整理的发言要点，“史料”引自党史文献。</p>
+    <p>点击任意一场，跳到该场明细。文中“剧”为剧集原话，“纪要”为按会议进程整理的发言转述，“场面”为镜头动作，“史料”引自党史文献。</p>
     <ol class="toc-list">{toc}</ol>
   </nav>
 
@@ -573,7 +573,7 @@ def render_transcript_doc():
 
   <footer class="colophon">
     <h2>整理说明</h2>
-    <p>这份文件是《伟大的长征》会议台词的纯文字整理，不是剧集官方台本。带引号并标“剧”的，是分集剧情或剧照字幕中出现的剧集原话；标“纪要”的，是按剧情整理的发言要点；标“史料”的，引自党史文献。剧集台本未公开，逐字台词请以剧集为准。</p>
+    <p>这份文件是《伟大的长征》会议台词的纯文字整理，不是剧集官方台本。带引号并标“剧”的，是分集剧情或剧照字幕中出现的剧集原话；标“纪要”的，是按剧情整理的发言转述；标“场面”的，是镜头里的动作与场面；标“史料”的，引自党史文献。剧集台本未公开，逐字台词请以剧集为准。</p>
     <p>部分会议在剧中只有一两句台词或一个过场，发言明细按剧中呈现整理，未虚构对白；会议时间、地点、在场与决议参考公开党史资料核对。若你手上有更准确的剧集字幕，这份文档可以继续校对。</p>
     <p>{esc(SOURCE_NOTE)}</p>
     <p>项目仓库：<a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">{REPO_NAME}</a></p>
