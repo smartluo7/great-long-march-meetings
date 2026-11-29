@@ -524,6 +524,9 @@ a.tl-item:hover .tl-title{color:var(--red)}
 .screen-context{font-size:12px;line-height:1.95;color:rgba(239,230,212,.55);margin:16px 0 0}
 .screen-context b,.screen-after b{color:var(--gold);font-weight:400;letter-spacing:.08em;margin-right:8px}
 .screen-lines{margin-top:18px;border-top:1px solid rgba(239,230,212,.08)}
+.screen-phase{display:flex;align-items:center;gap:14px;padding:22px 0 6px;font-size:9px;letter-spacing:.22em;color:rgba(216,180,122,.72)}
+.screen-phase:first-child{padding-top:8px}
+.screen-phase::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(169,129,75,.32),transparent)}
 .screen-line{display:grid;grid-template-columns:112px 1fr;gap:18px;padding:13px 0;border-bottom:1px solid rgba(239,230,212,.07)}
 .screen-line:last-child{border-bottom:0}
 .screen-cue{display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding-top:2px}
@@ -639,6 +642,7 @@ body.lb-open{overflow:hidden!important}
   .t-tabs,.dl-actions,.footer-dl,.lb-close{display:none!important}
   .lightbox{display:none!important}
   .screen-meta,.screen-hint,.screen-no,.screen-cue .tag{color:#555}
+  .screen-phase{color:#555;break-after:avoid}
   .screen-context,.screen-said,.screen-after,.screen-history p,.screen-decision,.screen-speaker{color:#000}
   .screen-line{border-color:#ccc}
   .screen-history,.screen-decision{background:#f4f4f4;border-color:#999}

@@ -76,12 +76,16 @@ a:hover{border-bottom-color:var(--red)}
 
 /* transcript list */
 .t-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.t-phase{list-style:none;display:flex;align-items:center;gap:12px;padding:22px 0 4px;font-size:9px;letter-spacing:.22em;color:var(--red)}
+.t-phase:first-child{padding-top:8px}
+.t-phase::after{content:"";height:1px;flex:1;background:var(--line-soft)}
 .t-line{display:grid;grid-template-columns:124px 1fr;gap:20px;padding:15px 0;border-bottom:1px solid var(--line-soft)}
 .t-cue{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
 .t-no{font-size:9px;letter-spacing:.12em;color:#A99B86}
 .t-speaker{font-family:var(--serif);font-size:14px;color:#7D5B2E;line-height:1.5}
 .t-tag{font-size:8px;letter-spacing:.16em;color:var(--muted);border:1px solid var(--line);padding:0 4px;line-height:1.6}
 .t-said{font-size:13px;line-height:2;color:var(--ink-soft)}
+.t-said .lnote{display:block;font-size:9.5px;letter-spacing:.06em;color:var(--muted);margin-top:4px}
 .t-line.quote .t-said{font-family:var(--serif);font-size:17px;line-height:1.95;color:var(--ink)}
 .t-note{display:block;font-size:9.5px;letter-spacing:.06em;color:var(--muted);margin-top:5px}
 .t-history{margin:24px 0 0;padding:16px 18px;background:rgba(169,129,75,.07);border-left:2px solid var(--gold)}
@@ -111,6 +115,7 @@ a:hover{border-bottom-color:var(--red)}
   .meeting{padding:8mm 0;break-before:page}
   .meeting h2{font-size:22pt}
   .t-line{break-inside:avoid}
+  .t-phase{color:#555;break-after:avoid}
   a{color:#000;border-bottom:0}
 }
 

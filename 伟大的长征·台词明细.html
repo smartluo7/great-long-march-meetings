@@ -85,12 +85,16 @@ a:hover{border-bottom-color:var(--red)}
 
 /* transcript list */
 .t-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.t-phase{list-style:none;display:flex;align-items:center;gap:12px;padding:22px 0 4px;font-size:9px;letter-spacing:.22em;color:var(--red)}
+.t-phase:first-child{padding-top:8px}
+.t-phase::after{content:"";height:1px;flex:1;background:var(--line-soft)}
 .t-line{display:grid;grid-template-columns:124px 1fr;gap:20px;padding:15px 0;border-bottom:1px solid var(--line-soft)}
 .t-cue{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
 .t-no{font-size:9px;letter-spacing:.12em;color:#A99B86}
 .t-speaker{font-family:var(--serif);font-size:14px;color:#7D5B2E;line-height:1.5}
 .t-tag{font-size:8px;letter-spacing:.16em;color:var(--muted);border:1px solid var(--line);padding:0 4px;line-height:1.6}
 .t-said{font-size:13px;line-height:2;color:var(--ink-soft)}
+.t-said .lnote{display:block;font-size:9.5px;letter-spacing:.06em;color:var(--muted);margin-top:4px}
 .t-line.quote .t-said{font-family:var(--serif);font-size:17px;line-height:1.95;color:var(--ink)}
 .t-note{display:block;font-size:9.5px;letter-spacing:.06em;color:var(--muted);margin-top:5px}
 .t-history{margin:24px 0 0;padding:16px 18px;background:rgba(169,129,75,.07);border-left:2px solid var(--gold)}
@@ -120,6 +124,7 @@ a:hover{border-bottom-color:var(--red)}
   .meeting{padding:8mm 0;break-before:page}
   .meeting h2{font-size:22pt}
   .t-line{break-inside:avoid}
+  .t-phase{color:#555;break-after:avoid}
   a{color:#000;border-bottom:0}
 }
 
@@ -146,9 +151,10 @@ a:hover{border-bottom-color:var(--red)}
     <p class="cover-kicker">THE GREAT LONG MARCH · TRANSCRIPT · 1934—1937</p>
     <h1>伟大的长征</h1>
     <h2>会议台词明细</h2>
-    <p class="cover-lead">二十四场会议，按剧中时间顺序整理。每一场保留会议档案、发言顺序、台词标注与会议决定。纯文字排版，不含剧照，便于阅读、打印与引用。</p>
+    <p class="cover-lead">二十四场会议，按剧中时间顺序整理。每一场保留会议档案、会议进程、逐条发言与会议决定；202 段发言按报告、交锋、表决和会后展开。纯文字排版，不含剧照，便于阅读、打印与引用。</p>
     <div class="cover-meta">
       <span><b>24</b> 场会议</span>
+      <span><b>202</b> 段发言</span>
       <span><b>60</b> 集剧集</span>
       <span><b>1934.1—1937.1</b></span>
       <span>整理于 2026年11月29日</span>
@@ -161,7 +167,7 @@ a:hover{border-bottom-color:var(--red)}
 
   <nav class="toc" id="toc">
     <h2>目录</h2>
-    <p>点击任意一场，跳到该场台词。文中“剧”为剧集原话，“纪要”为剧情要点，“史料”引自党史文献。</p>
+    <p>点击任意一场，跳到该场明细。文中“剧”为剧集原话，“纪要”为按会议进程整理的发言要点，“史料”引自党史文献。</p>
     <ol class="toc-list"><li><a href="#m-ruijin"><span class="n">壹</span><span>瑞金：二苏大会与人事调整</span><span class="ep">第 1 集</span></a></li><li><a href="#m-guangchang"><span class="n">贰</span><span>广昌：堡垒对堡垒与战后检讨</span><span class="ep">第 2 集</span></a></li><li><a href="#m-sanrentuan"><span class="n">叁</span><span>瑞金：三人团与战略转移</span><span class="ep">第 2—3 集</span></a></li><li><a href="#m-lushan"><span class="n">肆</span><span>庐山：国民党军的“铁桶计划”</span><span class="ep">第 4 集</span></a></li><li><a href="#m-xiangjiang"><span class="n">伍</span><span>湘江：渡江命令与战役损失</span><span class="ep">第 8—9 集</span></a></li><li><a href="#m-tongdao"><span class="n">陆</span><span>通道：转兵贵州</span><span class="ep">第 11 集</span></a></li><li><a href="#m-liping"><span class="n">柒</span><span>黎平：战略方针调整</span><span class="ep">第 12—13 集</span></a></li><li><a href="#m-houchang"><span class="n">捌</span><span>猴场：渡江决定与指挥权限制</span><span class="ep">第 14—15 集</span></a></li><li><a href="#m-zunyi"><span class="n">玖</span><span>遵义：中央政治局扩大会议</span><span class="ep">第 16—19 集</span></a></li><li><a href="#m-jiming"><span class="n">拾</span><span>鸡鸣三省：中央总负责人交接</span><span class="ep">第 21—22 集</span></a></li><li><a href="#m-gouba"><span class="n">拾壹</span><span>苟坝：打鼓新场之争</span><span class="ep">第 25 集</span></a></li><li><a href="#m-huili"><span class="n">拾贰</span><span>会理：战略认识与北上</span><span class="ep">第 32 集</span></a></li><li><a href="#m-luding"><span class="n">拾叁</span><span>泸定：北上与陈云赴上海</span><span class="ep">第 34—35 集</span></a></li><li><a href="#m-lianghekou"><span class="n">拾肆</span><span>两河口：会师后的战略方针</span><span class="ep">第 37—38 集</span></a></li><li><a href="#m-luhua"><span class="n">拾伍</span><span>芦花：张国焘任红军总政委</span><span class="ep">第 39 集</span></a></li><li><a href="#m-shawo"><span class="n">拾陆</span><span>沙窝：增补与夏洮战役</span><span class="ep">第 39—40 集</span></a></li><li><a href="#m-maoergai"><span class="n">拾柒</span><span>毛儿盖：主力东进</span><span class="ep">第 40—41 集</span></a></li><li><a href="#m-baxi"><span class="n">拾捌</span><span>巴西与俄界：连夜北上</span><span class="ep">第 43—45 集</span></a></li><li><a href="#m-bangluo"><span class="n">拾玖</span><span>榜罗镇：落脚陕北</span><span class="ep">第 47 集</span></a></li><li><a href="#m-xiasivan"><span class="n">贰拾</span><span>下寺湾：西北军委与整编</span><span class="ep">第 50 集</span></a></li><li><a href="#m-wayaobao"><span class="n">贰拾壹</span><span>瓦窑堡：抗日民族统一战线</span><span class="ep">第 53—54 集</span></a></li><li><a href="#m-jinxi"><span class="n">贰拾贰</span><span>晋西：东征后的方针</span><span class="ep">第 56—57 集</span></a></li><li><a href="#m-minzhou"><span class="n">贰拾叁</span><span>岷州：西北局会议与北上</span><span class="ep">第 59 集</span></a></li><li><a href="#m-xian"><span class="n">贰拾肆</span><span>西安：事变方针与迁驻延安</span><span class="ep">第 60 集</span></a></li></ol>
   </nav>
 
@@ -172,15 +178,30 @@ a:hover{border-bottom-color:var(--red)}
   <dl class="m-meta"><div><dt>时间</dt><dd>1934年1月22日—2月1日（二苏大）；剧中浓缩在1934年初</dd></div><div><dt>地点</dt><dd>江西瑞金·沙洲坝</dd></div><div><dt>在场</dt><dd>毛泽东、博古、张闻天、周恩来、朱德及全国苏维埃代表</dd></div><div><dt>议题</dt><dd>二苏大开幕；中央苏维埃政府人事调整</dd></div></dl>
   <p class="m-decision"><b>会议决定</b>张闻天接替毛泽东出任人民委员会主席。毛泽东保留苏维埃中央执行委员会主席的名义，军事指挥权被进一步架空。</p>
   <p class="m-context"><b>剧情</b>　1934年，瑞金。中华苏维埃共和国第二次全国代表大会召开在即，前线却连连告急：博古与共产国际派来的军事顾问李德坚持“御敌于国门之外”，要拿红军与装备占绝对优势的国民党军拼堡垒。</p>
-  <ol class="t-list"><li class="t-line summary">
+  <ol class="t-list"><li class="t-phase">开幕与报告</li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">博古</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">在会议上提出，由政治局常委张闻天接替毛泽东担任人民委员会主席，理由冠冕堂皇，实质是进一步剥夺毛泽东的实权。</div>
-</li><li class="t-line quote">
-  <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">毛泽东</span><span class="t-tag">剧</span></div>
+  <div class="t-said">主持二苏大开幕式，在阅兵式上发表讲话，称第五次反“围剿”形势乐观，红军有能力把敌人挡在苏区之外。<span class="lnote">开幕讲话</span></div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">与会将领</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">福建事变失败的消息传到会场，前线将领痛心疾首：红军此前本可借十九路军牵制蒋介石，这个机会已经失去。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">拿出事先写好的二苏大工作报告，申请延长发言时间，要把苏区的真实情况和革命的长远方向讲给代表们听。<span class="lnote">大会发言</span></div>
+</li><li class="t-phase">人事调整</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">博古</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">提出由政治局常委张闻天接替毛泽东担任人民委员会主席，理由是政府工作繁重，需要政治局常委直接主持。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">接受提名，随后在二苏大当选人民委员会主席；他熟悉政府工作，但与毛泽东在军事路线上的分歧尚未展开。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">对这次调整深感遗憾。他清楚毛泽东的军事经验对红军意味着什么，也明白毛泽东被进一步挤出了决策核心。</div>
+</li><li class="t-phase">夜谈</li><li class="t-line quote">
+  <div class="t-cue"><span class="t-no">07</span><span class="t-speaker">毛泽东</span><span class="t-tag">剧</span></div>
   <div class="t-said">“顾全大局，齐心为党。”<span class="lnote">与周恩来夜谈</span></div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">为毛泽东被调离军事指挥而深感遗憾，又被他坦然不计个人得失的态度打动。</div>
+  <div class="t-cue"><span class="t-no">08</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">两人隔窗而立，以“顾全大局，齐心为党”互相勉励；毛泽东没有计较个人得失，只表示无论职务怎样变化，仍会为红军尽力。</div>
 </li></ol>
   <p class="m-after"><b>会后</b>　夜里，周恩来找到毛泽东单独谈话。两个人隔窗而立，以“顾全大局，齐心为党”互相勉励。</p>
   <div class="t-history"><h3>史料对照</h3><p>“1934年1月，中共六届五中全会在瑞金召开，博古继续主持中央工作；随后二苏大调整政府人事，张闻天当选人民委员会主席。”<span class="t-note">二苏大与五中全会</span></p></div>
@@ -191,18 +212,27 @@ a:hover{border-bottom-color:var(--red)}
   <dl class="m-meta"><div><dt>时间</dt><dd>1934年4月；剧中会议在广昌失守后</dd></div><div><dt>地点</dt><dd>江西瑞金（剧中）；广昌战役前线在广昌</dd></div><div><dt>在场</dt><dd>博古、李德、周恩来、朱德、彭德怀、杨尚昆等</dd></div><div><dt>议题</dt><dd>广昌战役失利后的责任；对“堡垒对堡垒”的质疑</dd></div></dl>
   <p class="m-decision"><b>会议决定</b>会议没有改变“堡垒对堡垒”的打法。彭德怀当面斥责李德，博古以“共产国际顾问”的权威压制异议。广昌失守，红军打破第五次“围剿”的希望基本破灭。</p>
   <p class="m-context"><b>剧情</b>　广昌是中央苏区的北大门。李德要求红军以主力对主力、以堡垒对堡垒，把敌人挡在广昌城外。彭德怀在前线看到，红军在敌人的炮火下伤亡很大。</p>
-  <ol class="t-list"><li class="t-line summary">
+  <ol class="t-list"><li class="t-phase">战役部署</li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">李德</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">坚持“短促突击”与“堡垒对堡垒”，要求红军在广昌与国民党军决战，寸土不让。</div>
-</li><li class="t-line quote">
-  <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">彭德怀</span><span class="t-tag">剧</span></div>
-  <div class="t-said">“崽卖爷田心不疼。”<span class="lnote">会上当面斥责李德</span></div>
+  <div class="t-said">坚持“堡垒对堡垒”“短促突击”，要求红军在广昌城外以主力对主力，把敌人挡在苏区北大门，寸土不让。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">李德</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">在作战地图上标出关键据点，要求部队按图死守。这些据点脱离前线实际，部队只能迎着敌人的炮火反复冲锋。<span class="lnote">作战部署</span></div>
 </li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">彭德怀</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">会后对杨尚昆说：该说的都说了，准备被撤职、开除党籍，甚至杀头。</div>
+  <div class="t-said">在前线看到战友成片倒下，提出改用灵活机动的游击战术，被李德当场驳回并斥责。</div>
+</li><li class="t-phase">战后检讨</li><li class="t-line quote">
+  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">彭德怀</span><span class="t-tag">剧</span></div>
+  <div class="t-said">“崽卖爷田心不疼。”<span class="lnote">会上当面斥责李德</span></div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">博古</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">以“共产国际顾问”的权威压制彭德怀，会议未能改变战役部署。</div>
+  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">博古</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">以“共产国际顾问”的身份压住会场，要求将领无条件服从李德；对彭德怀的顶撞提出警告。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">彭德怀</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">表示该说的都说完了，准备接受撤职、开除党籍甚至杀头；会后对杨尚昆重复了这句话。<span class="lnote">会后</span></div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">07</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">处理战后事宜，把广昌失守的消息告诉毛泽东。他清楚现有打法难以为继，但会上未能扭转战役部署。</div>
 </li></ol>
   <p class="m-after"><b>会后</b>　广昌最终失守，红军伤亡五千余人。会后彭德怀对杨尚昆说，自己把该说的话都说完了，准备被撤职、开除党籍，甚至杀头。</p>
   <div class="t-history"><h3>史料对照</h3><p>“广昌保卫战自1934年4月10日打到27日，红军伤亡五千余人，广昌失守。「崽卖爷田心不疼」一语见《彭德怀自述》。”<span class="t-note">战役结果</span></p></div>
@@ -213,18 +243,27 @@ a:hover{border-bottom-color:var(--red)}
   <dl class="m-meta"><div><dt>时间</dt><dd>1934年6月（剧中）；史实为1934年5月至7月间的多次中央会议</dd></div><div><dt>地点</dt><dd>江西瑞金</dd></div><div><dt>在场</dt><dd>博古、李德、周恩来、朱德、张闻天、毛泽东等</dd></div><div><dt>议题</dt><dd>反“围剿”失利后的战略方向；红七军团北上、红六军团西征；成立三人团</dd></div></dl>
   <p class="m-decision"><b>会议决定</b>成立由博古、李德、周恩来组成的“三人团”，博古负总责；派红七军团北上、红六军团西征牵制敌人；红军开始准备战略转移，毛泽东的西进方案被否决。</p>
   <p class="m-context"><b>剧情</b>　广昌失守后，中央开会讨论下一步。毛泽东主张主力向西突围，跳到外线去打运动战，不能坐等敌人逐步压缩苏区。李德认为红军仍有正面决战的能力，只同意派偏师北上、西征牵制。</p>
-  <ol class="t-list"><li class="t-line summary">
+  <ol class="t-list"><li class="t-phase">战略争论</li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">主张主力向西突围，到外线打运动战，不能坐等敌人合围。</div>
+  <div class="t-said">主张主力向西突围，跳到湖南外线打运动战；不能坐等敌人逐步压缩苏区，最后把红军困死。</div>
 </li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">李德</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">认为红军仍有正面决战能力，只同意派红七军团北上、红六军团西征牵制。</div>
+  <div class="t-said">否决西进方案，认为红军仍有正面决战能力，只同意派红七军团北上、红六军团西征，牵制国民党军。</div>
 </li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">博古</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">宣布成立博古、李德、周恩来三人团，博古负总责；重大决策不再交政治局讨论。</div>
+  <div class="t-said">支持李德，强调方案经过共产国际批准，不能轻易更改；把争论定性为执行问题，而不是路线问题。</div>
 </li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">提出改进斗笠的做法；毛泽东借斗笠说“改变”，话里有话。</div>
+  <div class="t-said">在三人团内对部分决定持不同意见，但无法改变博古、李德的决断；他只能在执行层面尽量减少损失。</div>
+</li><li class="t-phase">组织决定</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">博古</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">宣布成立博古、李德、周恩来三人团，博古负总责；重大决策不再拿到政治局讨论，其他中央成员只有执行权。<span class="lnote">组织决定</span></div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">提出把尖顶斗笠改成圆顶，遮雨挡阳更实用；这是会上少有的轻松话题，也让毛泽东借题发挥。<span class="lnote">会上细节</span></div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">07</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">说斗笠改成圆顶就是改变，改变才有活路；话锋随即指向必须改变当前路线，但在场没有人接住这句话。</div>
 </li></ol>
   <p class="m-after"><b>会后</b>　会上还有一个细节：周恩来提出把尖顶斗笠改成圆顶，遮雨挡阳更实用。毛泽东借题发挥，说改变才有活路。但需要改变的那条路线，没有人推动。</p>
   <div class="t-history"><h3>史料对照</h3><p>“1934年5月前后，中共中央书记处决定成立博古、李德、周恩来三人团；7月红七军团北上，8月红六军团西征，10月中央红军主力出发。”<span class="t-note">三人团与战略转移</span></p></div>
@@ -235,15 +274,27 @@ a:hover{border-bottom-color:var(--red)}
   <dl class="m-meta"><div><dt>时间</dt><dd>1934年9月下旬</dd></div><div><dt>地点</dt><dd>江西庐山</dd></div><div><dt>在场</dt><dd>蒋介石、宋美龄、国民党高级将领、德国军事顾问塞克特（剧中）</dd></div><div><dt>议题</dt><dd>“铁桶计划”：以瑞金为中心层层筑堡、步步压缩，彻底围歼中央红军</dd></div></dl>
   <p class="m-decision"><b>会议决定</b>国民党军准备对中央苏区发起最后总攻。绝密情报被项与年送出，促使中央提前实施战略转移。</p>
   <p class="m-context"><b>剧情</b>　庐山，蒋介石召集高级将领，德国顾问塞克特摊开一张巨大的包围图：以瑞金为圆心，每天推进五公里，修碉堡、拉铁丝网，用重炮和飞机配合，把苏区一层层箍紧。</p>
-  <ol class="t-list"><li class="t-line summary">
+  <ol class="t-list"><li class="t-phase">军事会议</li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">蒋介石</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">部署“铁桶计划”：以瑞金为圆心，每天推进五公里，修碉堡、拉铁丝网，逐层压缩苏区。</div>
+  <div class="t-said">在庐山召集高级将领，部署对中央苏区的最后总攻，要求各部按“铁桶计划”层层推进，彻底围歼中央红军。</div>
 </li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">塞克特</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">代表德国顾问团设计包围圈，预计一个月内全歼中央红军。</div>
+  <div class="t-said">摊开巨大的包围图：以瑞金为圆心，每天推进五公里，修碉堡、拉铁丝网，配合重炮和飞机，一个月内收紧包围圈。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">蒋介石</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">判断红军已经被围住，要求各部按计划推进；会上没有人提出异议，众人都认为胜券在握。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">与会将领</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">讨论各部队推进时序和粮弹保障，认为只需按计划收缩包围圈；没有人想到会议文件会通过地下党员送出。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">塞克特</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">说明包围圈需要各部队严格按日程推进，任何一路拖延都会留下缺口；蒋介石当场要求各部执行。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">蒋介石</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">会后单独召见前线将领，要求把红军主力压缩在瑞金周边，不让其突围；他判断红军已无力打破包围。</div>
 </li></ol>
   <p class="m-after"><b>会后</b>　同一时间，瑞金方面还在讨论是否转移。</p>
-  <div class="t-history"><h3>史料对照</h3><p>“1934年9月下旬，蒋介石在庐山召开军事会议，德国顾问塞克特提出「铁桶计划」。地下党员项与年将情报送出，中央随即决定提前转移。”<span class="t-note">庐山会议与情报</span></p></div>
+  <div class="t-history"><h3>史料对照</h3><p>“将“铁桶计划”绝密文件藏在身上，穿越封锁线送到瑞金；中央据此判断形势，决定提前实施战略转移。”<span class="t-note">情报送出</span></p><p>“1934年9月下旬，蒋介石在庐山召开军事会议，德国顾问塞克特提出「铁桶计划」。地下党员项与年将情报送出，中央随即决定提前转移。”<span class="t-note">庐山会议与情报</span></p></div>
 </section><section class="meeting" id="m-xiangjiang">
   <p class="m-kicker">第 伍 场 · 第 8—9 集</p>
   <h2>湘江：渡江命令与战役损失</h2>
@@ -251,18 +302,30 @@ a:hover{border-bottom-color:var(--red)}
   <dl class="m-meta"><div><dt>时间</dt><dd>1934年11月25日下达渡江命令；11月27日—12月1日血战</dd></div><div><dt>地点</dt><dd>湘南道县至广西湘江沿岸</dd></div><div><dt>在场</dt><dd>毛泽东、李德、博古、周恩来、朱德、张闻天、王稼祥等</dd></div><div><dt>议题</dt><dd>是否按原定路线强渡湘江，与红二、红六军团会合</dd></div></dl>
   <p class="m-decision"><b>会议决定</b>会议未能改变强渡命令。红军血战湘江，由出发时的8.6万人锐减至3万余人。</p>
   <p class="m-context"><b>剧情</b>　红军进入湘南，蒋介石已经判明中央红军的路线，调集数十万大军在湘江布下第四道封锁线。毛泽东一再进言，主张放弃渡江，转向敌人力量薄弱的湘南山区。</p>
-  <ol class="t-list"><li class="t-line summary">
+  <ol class="t-list"><li class="t-phase">渡江命令</li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">一再进言，主张放弃强渡湘江，转向敌人力量薄弱的湘南山区。</div>
+  <div class="t-said">在会议上提出，国民党已在湘江布下第四道封锁线，红军不应按原路线强渡；应转向敌人力量薄弱的湘南山区。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">第二次进言：桂军总兵力不足三万，红军可摆出攻打桂林的姿态，调动桂军回援，再掉头北上或西进。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">第三次进言，铺开地图指出红军已经半只脚踏进敌人的口袋阵；如果执意渡江，必将付出难以承受的代价。</div>
 </li><li class="t-line quote">
-  <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">李德</span><span class="t-tag">剧</span></div>
+  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">李德</span><span class="t-tag">剧</span></div>
   <div class="t-said">“我的字典里从来没有「退缩」二字。”<span class="lnote">据分集剧情（第 8 集）</span></div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">博古</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">支持李德，认为只有与红二、红六军团会合才有出路。</div>
+  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">李德</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">指责毛泽东怯战，强调国民党封锁不足为惧；要求按原定计划渡江，并把会场上的异议压下去。</div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">试图缓和争论，但未能改变渡江命令。</div>
+  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">博古</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">附和李德，认为只有与红二、红六军团会合才有出路；对周恩来、朱德的劝说没有作出回应。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">07</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">心里认同毛泽东的分析，却无法改变李德的最终决策权；只能着手安排轻装、抢修浮桥，把渡江伤亡降到最低。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">08</span><span class="t-speaker">朱德</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">提出不同意见，认为应重新考虑渡江路线；命令最终还是按原计划下达。</div>
 </li></ol>
   <p class="m-after"><b>会后</b>　接下来的七天，是长征初期损失最大的一仗。浮桥被炸断，红军在江岸伤亡惨重。战役结束时，中央红军从8.6万人减到3万余人。剧中用幸存者点名的场景表现减员。</p>
   <div class="t-history"><h3>史料对照</h3><p>“1934年11月25日，中革军委下达强渡湘江命令；11月27日至12月1日，红军在湘江两岸与敌血战，损失惨重。”<span class="t-note">湘江战役</span></p></div>
@@ -273,18 +336,30 @@ a:hover{border-bottom-color:var(--red)}
   <dl class="m-meta"><div><dt>时间</dt><dd>1934年12月12日</dd></div><div><dt>地点</dt><dd>湖南通道县溪镇·恭城书院</dd></div><div><dt>在场</dt><dd>博古、周恩来、张闻天、毛泽东、朱德、王稼祥、李德</dd></div><div><dt>议题</dt><dd>中央红军向何处去：北上湘西，还是西进贵州</dd></div></dl>
   <p class="m-decision"><b>会议决定</b>放弃北上湘西与红二、红六军团会合的原计划，改向贵州进军——史称“通道转兵”。</p>
   <p class="m-context"><b>剧情</b>　湘江之后，红军只剩三万余人，蒋介石又在湘西布下口袋阵，等着红军去钻。周恩来提议召开紧急军事会议，并坚持请毛泽东参加。</p>
-  <ol class="t-list"><li class="t-line summary">
+  <ol class="t-list"><li class="t-phase">紧急会议</li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">建议召开紧急军事会议，并坚持请毛泽东参加。</div>
+  <div class="t-said">湘江之后提议召开紧急军事会议，并坚持请毛泽东参加；他要在部队再次钻进口袋阵之前，把行军方向定下来。</div>
 </li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">贵州黔军力量薄弱、地形复杂，西进可避开湘西的口袋阵，打乱蒋介石的部署。</div>
+  <div class="t-said">摊开地图：黔军战斗力涣散、防线薄弱，西进贵州可以避开湘西的口袋阵，打乱蒋介石的部署。</div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">李德</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">反对西进，主张等掉队部队归建后回头迎击。</div>
+  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">补充：贵州地形复杂，红军可以依托山地周旋；部队急需补充和休整，不能再按原定路线北上。</div>
+</li><li class="t-phase">争论</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">李德</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">反对西进，主张等掉队部队归建后回头迎击追兵；认为改变方向会动摇军心，也会放弃与红二、红六军团会合的机会。</div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">朱德</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">同意毛泽东的判断，认为不能再往敌人预设的口袋里钻。</div>
+  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">朱德</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">同意毛泽东的判断，认为不能再往敌人预设的口袋里钻；主张先头部队立即改向贵州，不能等到全军被围。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">王稼祥</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">支持西进，认为应尽快改变行军方向，不能再犹豫；他的表态让会场上的多数意见逐渐明确。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">07</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">赞同毛泽东的分析，提醒众人：湘江的损失已经说明原路线走不通，不能再拿部队的性命去试。</div>
+</li><li class="t-phase">转兵</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">08</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">综合多数意见，决定部队向贵州开进。会议没有留下正式决议，但“通道转兵”就此发生。<span class="lnote">会议结论</span></div>
 </li></ol>
   <p class="m-after"><b>会后</b>　会场设在通道恭城书院。会议开得很短，争论很尖锐。这是毛泽东自宁都会议之后，第一次在军事决策上被采纳。</p>
   <div class="t-history"><h3>史料对照</h3><p>“1934年12月12日，中央负责人在通道召开紧急会议，采纳毛泽东西进贵州的主张。12月18日黎平会议正式确认这一方向。”<span class="t-note">通道转兵</span></p></div>
@@ -295,18 +370,36 @@ a:hover{border-bottom-color:var(--red)}
   <dl class="m-meta"><div><dt>时间</dt><dd>1934年12月18日</dd></div><div><dt>地点</dt><dd>贵州黎平县城·“胡荣顺”商号</dd></div><div><dt>在场</dt><dd>周恩来主持；博古、朱德、张闻天、毛泽东、王稼祥等</dd></div><div><dt>议题</dt><dd>中央红军的战略方针；部队轻装与人事调整</dd></div></dl>
   <p class="m-decision"><b>会议决定</b>通过《中央政治局关于战略方针之决定》：放弃与红二、红六军团会合，西进黔北，以遵义为中心建立川黔边新根据地；刘伯承复任总参谋长；部队轻装。</p>
   <p class="m-context"><b>剧情</b>　黎平会议是通道转兵的正式确认。周恩来主持，毛泽东带来红一团的侦察资料：黔军防务空虚，遵义一带地形有利。他提出，红军必须丢掉坛坛罐罐，轻装前进。</p>
-  <ol class="t-list"><li class="t-line summary">
+  <ol class="t-list"><li class="t-phase">会议</li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">主持会议，支持毛泽东西进黔北的主张，并当面回击李德对红军的轻视。</div>
-</li><li class="t-line quote">
-  <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">周恩来</span><span class="t-tag">剧</span></div>
-  <div class="t-said">“绝不允许你这样轻视中国共产党。”<span class="lnote">会后与李德谈话</span></div>
+  <div class="t-said">主持会议，开门见山提出议题：放弃与红二、红六军团会合，改向黔北；要求大家把意见讲透，不再回避分歧。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">拿出红一团侦察资料：黔军防务空虚，遵义一带地形有利，西进黔北是当前最稳妥的方向。</div>
 </li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">以红一团侦察资料说明西进最稳妥：黔军薄弱，遵义一带可建立根据地；必须轻装，不能再带着坛坛罐罐行军。</div>
-</li><li class="t-line quote">
-  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">李德</span><span class="t-tag">剧</span></div>
+  <div class="t-said">主张丢掉坛坛罐罐，轻装前进；指出部队带着沉重辎重，无法摆脱追兵，也抢不到渡江的先机。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">李德</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">仍反对西进，主张折返湘西；认为只有与红二、红六军团会合才能生存，黔北不足以建立根据地。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">博古</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">起初支持李德，但在多数意见面前不再坚持；决议通过后，他对削弱三人团权力的内容仍保留看法。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">朱德</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">支持西进黔北，强调部队必须争取时间休整；同意刘伯承复任总参谋长，尽快恢复司令部的指挥秩序。</div>
+</li><li class="t-phase">决议</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">07</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">综合多数意见，通过《中央政治局关于战略方针之决定》：西进黔北，以遵义为中心建立新的根据地。<span class="lnote">黎平会议决议</span></div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">08</span><span class="t-speaker">刘伯承</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">复任总参谋长，接手部队精简辎重和行军序列调整；立即组织轻装，把不必要的物资就地掩埋或销毁。</div>
+</li><li class="t-phase">会后冲突</li><li class="t-line quote">
+  <div class="t-cue"><span class="t-no">09</span><span class="t-speaker">李德</span><span class="t-tag">剧</span></div>
   <div class="t-said">“你们是乌合之众。”<span class="lnote">会后与周恩来谈话</span></div>
+</li><li class="t-line quote">
+  <div class="t-cue"><span class="t-no">10</span><span class="t-speaker">周恩来</span><span class="t-tag">剧</span></div>
+  <div class="t-said">“绝不允许你这样轻视中国共产党。”<span class="lnote">会后与李德谈话</span></div>
 </li></ol>
   <p class="m-after"><b>会后</b>　会后夜里，周恩来向李德通报会议内容。李德得知三人团权力被削弱、刘伯承官复原职，大发雷霆，指责参会众人是“乌合之众”。周恩来当场反驳：绝不允许这样轻视中国共产党。说完转身离开，临走前劝李德认真读一遍会议决议。随后，刘伯承复任总参谋长，部队开始精简辎重。</p>
   <div class="t-history"><h3>史料对照</h3><p>“黎平会议通过《中央政治局关于战略方针之决定》，放弃与红二、红六军团会合的原计划，改向黔北进军；刘伯承复任总参谋长。”<span class="t-note">黎平会议</span></p></div>
@@ -317,21 +410,30 @@ a:hover{border-bottom-color:var(--red)}
   <dl class="m-meta"><div><dt>时间</dt><dd>1934年12月31日至1935年1月1日，跨年之夜</dd></div><div><dt>地点</dt><dd>贵州瓮安县猴场镇（草塘）</dd></div><div><dt>在场</dt><dd>周恩来、博古、毛泽东、朱德、张闻天、王稼祥、李德等政治局成员</dd></div><div><dt>议题</dt><dd>是否强渡乌江；军事指挥权如何约束</dd></div></dl>
   <p class="m-decision"><b>会议决定</b>通过《关于渡江后新的行动方针的决定》：强渡乌江，建立以遵义为中心的川黔边根据地；作战方针、时间、地点必须向政治局报告，从制度上限制李德独断。</p>
   <p class="m-context"><b>剧情</b>　1934年的最后一夜，红军在猴场开会。乌江就在前面，李德仍主张不过江，折返湘西与红二、红六军团会合。朱德当场反对：再走回头路，就是重蹈湘江的覆辙。博古支持李德，搬出三人团的身份，要求重新开会讨论。</p>
-  <ol class="t-list"><li class="t-line summary">
+  <ol class="t-list"><li class="t-phase">跨年会议</li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">李德</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">仍主张不过乌江，折返湘西与红二、红六军团会合。</div>
+  <div class="t-said">仍主张不过乌江，折返湘西与红二、红六军团会合；认为黔北不能建立根据地，渡江是冒险。</div>
 </li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">博古</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">支持李德，以三人团成员的身份向周恩来、朱德施压，要求重新开会讨论行动方向。</div>
+  <div class="t-said">支持李德，搬出三人团成员的身份向周恩来、朱德施压，要求重新开会讨论行动方向。</div>
 </li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">朱德</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">反对折返：再走回头路，只会重蹈湘江战役的覆辙。</div>
-</li><li class="t-line summary">
+  <div class="t-said">当场反对：再走回头路，就是重蹈湘江战役的覆辙；主张立即准备渡江，不能再给敌人合围的时间。</div>
+</li><li class="t-phase">渡江之争</li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">主张强渡乌江、向黔北发展：向北可与红四方面军呼应，向后可依托黔北地形周旋。</div>
+  <div class="t-said">主张强渡乌江：黔北空虚，过江就能争取主动；向北可以与红四方面军呼应，向后可以依托黔北地形周旋。</div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">刘伯承</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">提出军事决策必须少数服从多数，不能再由一个人独断。</div>
+  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">强调渡江不是冒险：国民党追兵尚未合围，黔军战斗力弱，红军有群众基础，过江后可以站住脚。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">刘伯承</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">提出军事决策必须少数服从多数，不能再由一个人独断；建议把作战方针、时间、地点提交政治局报告。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">07</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">支持渡江，主持通过《关于渡江后新的行动方针的决定》；把限制李德独断的条款写进决议。<span class="lnote">会议决议</span></div>
+</li><li class="t-phase">制度约束</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">08</span><span class="t-speaker">与会者</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">通过决议：强渡乌江，建立以遵义为中心的川黔边根据地；作战方针以及作战时间、地点必须向政治局报告。<span class="lnote">会议决定</span></div>
 </li></ol>
   <p class="m-after"><b>会后</b>　会议通过了《关于渡江后新的行动方针的决定》，其中规定：作战方针以及作战时间与地点的选择，军委必须在政治局会议上作报告。这条规定限制了李德的独断权。</p>
   <div class="t-history"><h3>史料对照</h3><p>“猴场会议通过《关于渡江后新的行动方针的决定》，规定作战方针及时间、地点须向政治局报告，实际上取消了李德的军事独断权。”<span class="t-note">猴场会议</span></p></div>
@@ -342,33 +444,72 @@ a:hover{border-bottom-color:var(--red)}
   <dl class="m-meta"><div><dt>时间</dt><dd>1935年1月15日—17日，共三天</dd></div><div><dt>地点</dt><dd>贵州遵义·柏辉章公馆楼上客厅</dd></div><div><dt>在场</dt><dd>政治局委员博古、周恩来、张闻天、毛泽东、朱德、陈云；候补委员王稼祥、邓发、刘少奇、凯丰；扩大参加刘伯承、李富春、林彪、聂荣臻、彭德怀、杨尚昆、李卓然；列席邓小平、李德、伍修权，共20人</dd></div><div><dt>议题</dt><dd>总结第五次反“围剿”与长征初期的军事路线；调整中央领导</dd></div></dl>
   <p class="m-decision"><b>会议决定</b>增选毛泽东为政治局常委；取消“三人团”，仍由朱德、周恩来指挥军事，周恩来为最后决心者，毛泽东为帮助者；指定张闻天起草决议；会后常委再作分工。</p>
   <p class="m-context"><b>剧情</b>　遵义会议在柏辉章公馆的楼上开了三天。博古作主报告，把失败归因于敌强我弱等客观原因；周恩来作副报告，主动承担责任，作了自我批评；张闻天作反报告，系统批评“左”倾军事路线。</p>
-  <ol class="t-list"><li class="t-line summary">
+  <ol class="t-list"><li class="t-phase">第一天 · 主报告</li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">博古</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">作主报告，强调敌强我弱、各根据地配合不足等客观原因，未承认军事路线的错误。</div>
+  <div class="t-said">主持开幕，公布议程。他先谈国民党内部派系林立、人心不齐，称这给红军留下了可以争取的空间。<span class="lnote">开幕</span></div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">作副报告，主动承担责任，作自我批评，并支持毛泽东对军事路线的批评。</div>
+  <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">博古</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">作第五次反“围剿”总结报告，承认堡垒对堡垒的打法没有收到预期效果，让许多同志白白牺牲。<span class="lnote">主报告</span></div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">作反报告，系统批评“左”倾军事路线，为会议定下基调。</div>
+  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">博古</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">但报告通篇强调敌强我弱、各根据地配合不足，不承认军事路线错误；会场有人当场质问，为何不采纳更贴合实际的战法。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">作副报告，直指失败根源是战略错误：敌人层层压缩，红军却执行“御敌于国门之外”，用阵地堡垒战对敌人的优势火力。<span class="lnote">副报告</span></div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">主动承担责任，表示作为三人团成员之一，愿意接受组织任何处分，给牺牲的将士一个交代。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">李德</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">当场反驳，认为众人是在针对自己；强调自己是共产国际委派的军事顾问，受过系统军事训练。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">07</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">冷静回应：战术理念是否可行，要看是否适合中国战场；不能把失败推给前线执行。</div>
+</li><li class="t-phase">第二天 · 反报告与交锋</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">08</span><span class="t-speaker">王稼祥</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">表态认可周恩来，直言博古的总结是在推卸责任、包庇李德；要求把军事路线问题彻底说开。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">09</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">拿出准备好的反报告，系统批评“左”倾军事路线；指出博古、李德听不进毛泽东的灵活作战建议。<span class="lnote">反报告</span></div>
 </li><li class="t-line quote">
-  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">张闻天</span><span class="t-tag">剧</span></div>
+  <div class="t-cue"><span class="t-no">10</span><span class="t-speaker">张闻天</span><span class="t-tag">剧</span></div>
   <div class="t-said">“离开革命实践的理论是空洞的理论，不以革命理论为指南的实践是盲目的实践。”<span class="lnote">洛甫在会上的发言</span></div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">长篇发言，批评进攻中的冒险主义、防御中的保守主义、退却中的逃跑主义，阐述中国革命战争的战略战术。</div>
+  <div class="t-cue"><span class="t-no">11</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">作长篇发言，逐阶段复盘第五次反“围剿”：进攻中的冒险主义、防御中的保守主义、退却中的逃跑主义。</div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">主动提出辞去现有职务，提议由毛泽东接替军事指挥；会议最终仍决定由朱德、周恩来负责军事，周恩来为最后决心者。</div>
+  <div class="t-cue"><span class="t-no">12</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">用湘江等战役的伤亡数字说明，失败不是偶然；强调马克思主义必须中国化，不能照搬苏联经验。</div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">07</span><span class="t-speaker">王稼祥</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">明确支持毛泽东，提出取消三人团、增选毛泽东为政治局常委。</div>
+  <div class="t-cue"><span class="t-no">13</span><span class="t-speaker">李德</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">勉强接受部分批评，仍坚持战术理念本身可行，是红军将士没有严格执行；会场对他的辩解十分不满。</div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">08</span><span class="t-speaker">李德</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">为自己辩护，把失败归因于客观困难；伍修权在一旁翻译。</div>
+  <div class="t-cue"><span class="t-no">14</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">反问凯丰《孙子兵法》共有几章、第一章讲什么，凯丰答不上来。毛泽东说，兵书是祖辈的实战经验，不能当作教条。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">15</span><span class="t-speaker">王稼祥</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">明确支持毛泽东，提出取消三人团、增选毛泽东为政治局常委；他的表态改变了会场上的力量对比。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">16</span><span class="t-speaker">朱德</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">表态拥护毛泽东，明确不再盲从苏联军事顾问的错误指挥；强调军事指挥必须从中国战场实际出发。</div>
+</li><li class="t-phase">第三天 · 组织决定</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">17</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">主动提出辞去现有职务，提议由毛泽东接替军事指挥；在场众人纷纷举手赞成，毛泽东却当场婉拒。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">18</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">提出仍由周恩来、朱德主持军事指挥，自己作为协助者；强调会议目的是解决问题、增强团结，不是制造分歧。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">19</span><span class="t-speaker">与会者</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">通过决定：增选毛泽东为政治局常委，取消三人团；军事指挥仍由朱德、周恩来负责，周恩来为最后决心者。<span class="lnote">会议决定</span></div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">20</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">受会议指定起草决议；决议后来在扎西会议通过，成为遵义会议精神的正式文本。</div>
+</li><li class="t-phase">会后</li><li class="t-line quote">
+  <div class="t-cue"><span class="t-no">21</span><span class="t-speaker">毛泽东</span><span class="t-tag">剧</span></div>
+  <div class="t-said">“遵义会议是一个关键，对中国革命的影响非常之大。”<span class="lnote">会后与张闻天散步</span></div>
 </li></ol>
   <p class="m-after"><b>会后</b>　会后，毛泽东和张闻天在院子里散步。毛泽东说，遵义会议是一个关键，对中国革命的影响非常之大。</p>
-  <div class="t-history"><h3>史料对照</h3><p>“为博古辩护，说毛泽东只靠《三国演义》和《孙子兵法》指挥作战；毛泽东反问凯丰连《孙子兵法》第一章都讲不出来，何来「照搬兵法」。”<span class="t-note">史料记载的会场交锋</span></p><p>“遵义会议增选毛泽东为常委，取消三人团；军事指挥仍由朱德、周恩来负责，周恩来为最后决心者。会议指定张闻天起草决议，决议于2月扎西会议通过。”<span class="t-note">会议决定</span></p></div>
+  <div class="t-history"><h3>史料对照</h3><p>“为博古辩护，说毛泽东只靠《三国演义》和《孙子兵法》指挥作战，不如受过正规训练的李德。”<span class="t-note">史料记载的会场交锋</span></p><p>“遵义会议增选毛泽东为常委，取消三人团；军事指挥仍由朱德、周恩来负责，周恩来为最后决心者。会议指定张闻天起草决议，决议于2月扎西会议通过。”<span class="t-note">会议决定</span></p></div>
 </section><section class="meeting" id="m-jiming">
   <p class="m-kicker">第 拾 场 · 第 21—22 集</p>
   <h2>鸡鸣三省：中央总负责人交接</h2>
@@ -376,18 +517,27 @@ a:hover{border-bottom-color:var(--red)}
   <dl class="m-meta"><div><dt>时间</dt><dd>1935年2月4日—5日（春节前后）</dd></div><div><dt>地点</dt><dd>云南威信水田寨·花房子（“鸡鸣三省”之地）</dd></div><div><dt>在场</dt><dd>博古、周恩来、张闻天、毛泽东、朱德、陈云等政治局常委</dd></div><div><dt>议题</dt><dd>常委分工：谁接替博古负总责</dd></div></dl>
   <p class="m-decision"><b>会议决定</b>周恩来提议毛泽东接任党的总负责人，毛泽东推辞并提议张闻天；会议决定由张闻天接替博古负总责，博古交出印章与机要资料，完成交接。</p>
   <p class="m-context"><b>剧情</b>　遵义会议之后，中央领导的分工还没有最后落定。红军行进到川滇黔交界的“鸡鸣三省”，在一个叫花房子的地方，常委们开会解决这个问题。</p>
-  <ol class="t-list"><li class="t-line summary">
+  <ol class="t-list"><li class="t-phase">常委分工</li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">提议由毛泽东出任党的总负责人：只有他最懂中国的实际，此前正是靠他的灵活战术，红军才一次次跳出险境。</div>
+  <div class="t-said">在会上提议由毛泽东出任党的总负责人：只有毛泽东常年扎根基层，最懂中国的实际；此前靠他的灵活战术，红军才一次次跳出险境。</div>
 </li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">当场推辞，提议由张闻天担任党的总负责人：张闻天留苏，熟悉国际共运，战略判断有前瞻性。</div>
+  <div class="t-said">当场推辞，提议由张闻天担任党的总负责人：张闻天曾留学苏联，熟悉国际共运规则，此前的战略判断也有前瞻性。</div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">与会者</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">短暂商议后全票通过。博古主动交出印章和全部机要资料，完成交接。</div>
+  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">接受提议，表示愿意担负起总负责的责任；他强调重大决策仍要经过政治局集体讨论。</div>
 </li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">博古</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">坦言直到遵义会议才察觉会议指向自己的错误指挥，心里委屈；周恩来安抚，肯定他过往的工作。</div>
+  <div class="t-said">表示服从多数，主动交出印章和全部机要资料；交接没有拖延，也没有提出额外条件。</div>
+</li><li class="t-phase">交接</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">与会者</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">短暂商议后全票通过：张闻天接替博古负总责。博古完成印章、文件、机要资料的移交。<span class="lnote">会议决定</span></div>
+</li><li class="t-phase">会后</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">会后与博古长谈，肯定他过往工作的优点，说明指出军事指挥偏差是出于革命事业，希望他卸下包袱，继续和大家并肩前行。<span class="lnote">会后谈话</span></div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">07</span><span class="t-speaker">博古</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">坦言直到遵义会议召开，才察觉会议的核心指向是针对自己的错误指挥，心里难免委屈；谈话后表示服从决定，继续工作。</div>
 </li></ol>
   <p class="m-after"><b>会后</b>　会后，周恩来与博古长谈。博古坦言，自己直到遵义会议召开，才察觉到会议的核心指向是针对自己的错误指挥，心里难免委屈。周恩来安抚他：同志们从来没有否定他过往工作的优点，指出军事指挥上的偏差，是出于革命事业的考虑，希望他卸下包袱，继续和大家并肩前行。</p>
   <div class="t-history"><h3>史料对照</h3><p>“1935年2月5日前后，中央常委在鸡鸣三省地区开会，决定张闻天接替博古负总责。博古此后仍担任总政治部代主任等职。”<span class="t-note">常委分工</span></p></div>
@@ -398,15 +548,30 @@ a:hover{border-bottom-color:var(--red)}
   <dl class="m-meta"><div><dt>时间</dt><dd>1935年3月10日—12日</dd></div><div><dt>地点</dt><dd>贵州遵义县枫香镇苟坝村</dd></div><div><dt>在场</dt><dd>张闻天主持；毛泽东、周恩来、朱德、王稼祥、刘伯承、李富春、林彪、聂荣臻、彭德怀、杨尚昆等</dd></div><div><dt>议题</dt><dd>是否进攻打鼓新场（今金沙县城）</dd></div></dl>
   <p class="m-decision"><b>会议决定</b>撤销进攻打鼓新场的计划；3月12日成立毛泽东、周恩来、王稼祥三人军事小组，全权指挥军事。</p>
   <p class="m-context"><b>剧情</b>　红军二渡赤水、再占遵义之后，士气正盛。侦知打鼓新场只有黔军一个师，多数人主张打。毛泽东反对：红军连续作战，部队疲惫；打鼓新场周围敌军密集，一旦久攻不下，援军合围，后果不堪设想。</p>
-  <ol class="t-list"><li class="t-line summary">
+  <ol class="t-list"><li class="t-phase">是否攻打打鼓新场</li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">反对进攻打鼓新场：红军疲惫，周围敌军密集，久攻不下就会被合围；主张继续机动，寻找更有利的战机。</div>
+  <div class="t-said">反对进攻打鼓新场：红军连续作战、部队疲惫；周围敌军密集，一旦久攻不下，援军合围，后果不堪设想。</div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">主持表决。多数人主张打，毛泽东成为少数，会议一度同意他辞去前敌司令部政委职务。</div>
+  <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">朱德</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">与前线将领研判，认为打鼓新场只有黔军一个师，方案具备可行性；会上多数人因此倾向于打。</div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">被毛泽东连夜说服，第二天推动会议重新讨论，最终撤销进攻计划。</div>
+  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">主持表决，按少数服从多数形成攻打决定；毛泽东成为少数，会议一度同意他辞去前敌司令部政委职务。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">按决议起草作战命令，却迟迟无法落笔；他觉得这个方案缺少确保全军全身而退的把握。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">王稼祥</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">会后与张闻天复盘毛泽东的发言，越琢磨越觉得判断贴合战场实际；开始动摇原来的表决。</div>
+</li><li class="t-phase">夜谈</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">提着一盏马灯走夜路去找周恩来，详细拆解：蒋介石的异常按兵不动本身就是陷阱，打鼓新场太像诱饵；即便打下，也跳不出包围圈。<span class="lnote">连夜找周恩来</span></div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">07</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">被毛泽东说服；此时技术侦察部门破译了国民党新密码，截获电报完全印证了毛泽东的判断。第二天推动会议重新讨论。</div>
+</li><li class="t-phase">新三人团</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">08</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">召集会议，撤销攻打打鼓新场的决议；决定成立毛泽东、周恩来、王稼祥三人军事小组，全权指挥军事。<span class="lnote">会议决定</span></div>
 </li></ol>
   <p class="m-after"><b>会后</b>　3月12日，新的三人军事小组成立：毛泽东、周恩来、王稼祥。毛泽东后来回忆，苟坝会议是他一生中少有的“少数服从多数”却差点酿成大错的时刻。</p>
   <div class="t-history"><h3>史料对照</h3><p>“苟坝会议撤销进攻打鼓新场的计划；3月12日成立毛泽东、周恩来、王稼祥三人军事小组，全权指挥军事。”<span class="t-note">新三人团</span></p></div>
@@ -417,18 +582,27 @@ a:hover{border-bottom-color:var(--red)}
   <dl class="m-meta"><div><dt>时间</dt><dd>1935年5月12日</dd></div><div><dt>地点</dt><dd>四川会理铁厂村</dd></div><div><dt>在场</dt><dd>张闻天主持；毛泽东、周恩来、朱德、王稼祥、林彪、聂荣臻、彭德怀、杨尚昆等</dd></div><div><dt>议题</dt><dd>总结四渡赤水以来的战略行动；统一部队思想</dd></div></dl>
   <p class="m-decision"><b>会议决定</b>会议肯定四渡赤水的战略机动，批评林彪等人对“弓背路”的质疑；决定放弃继续攻打会理，全军转向北上。</p>
   <p class="m-context"><b>剧情</b>　四渡赤水之后，红军渡过金沙江，围攻会理。部队连续机动，极度疲劳。林彪对部队在山林间迂回、迟迟不打正面战斗不满，写信提出异议。</p>
-  <ol class="t-list"><li class="t-line summary">
+  <ol class="t-list"><li class="t-phase">总结机动</li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">林彪</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">对部队连日在山林间迂回、不打正面战斗不满，写信提出错误观点。</div>
+  <div class="t-said">对部队连日在山林间迂回、迟迟不打正面战斗不满，写信提出异议，认为这样会把部队拖垮。</div>
 </li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">在会上严肃批评林彪的错误观点。</div>
+  <div class="t-said">在会上严肃批评林彪的错误观点，指出四渡赤水的机动正是摆脱围追堵截的关键，不能只看一时的疲劳。</div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">彭德怀</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">有人提议由他接替林彪，他明确表示反对。</div>
+  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">林彪</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">仍心存不服，认为部队疲劳、减员严重；要求会议给出明确战略，而不是继续走“弓背路”。</div>
+</li><li class="t-phase">批评与解释</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">彭德怀</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">有人提议由他接替林彪，他明确表示反对；认为问题不在换人，而在统一战略认识。</div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">解释有些核心情报暂未公开，但此前的实战结果说明，部队选择的机动转移路线是有效的。</div>
+  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">解释有些核心情报暂未公开，但此前的实战结果说明，机动转移路线是有效的；要求部队先统一思想。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">肯定四渡赤水的战略机动，指出在敌军重兵合围下，绕路是为了寻机渡江；批评林彪只看局部、不看全局。</div>
+</li><li class="t-phase">北上</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">07</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">作会议结论：肯定机动作战经验，决定放弃继续攻打会理，全军转向北上，绕开川军重兵布防的西昌地区。<span class="lnote">会议决定</span></div>
 </li></ol>
   <p class="m-after"><b>会后</b>　会议总结了中央红军机动作战的经验，决定放弃继续攻打会理，全军转向北上，绕开川军重兵布防的西昌地区。</p>
   <div class="t-history"><h3>史料对照</h3><p>“你是个娃娃，你懂得什么？”<span class="t-note">史料记载的批评；剧中由张闻天出面</span></p><p>“会理会议肯定了四渡赤水的战略机动，批评了林彪等人的质疑，决定放弃攻打会理、转向北上。毛泽东对彭德怀的误会多年后才澄清。”<span class="t-note">会理会议</span></p></div>
@@ -439,15 +613,27 @@ a:hover{border-bottom-color:var(--red)}
   <dl class="m-meta"><div><dt>时间</dt><dd>1935年5月29日夺桥；5月31日召开政治局常委会议</dd></div><div><dt>地点</dt><dd>四川泸定</dd></div><div><dt>在场</dt><dd>毛泽东、周恩来、朱德、张闻天、王稼祥等</dd></div><div><dt>议题</dt><dd>渡过大渡河后的北上路线；白区党组织恢复</dd></div></dl>
   <p class="m-decision"><b>会议决定</b>决定红军北上，翻越夹金山，与红四方面军会合；陈云赴上海恢复白区党组织，并设法与共产国际取得联系。</p>
   <p class="m-context"><b>剧情</b>　泸定桥有十三根铁索，桥板被抽走，对岸机枪扫射，二十二名勇士攀着铁索往前爬。</p>
-  <ol class="t-list"><li class="t-line summary">
+  <ol class="t-list"><li class="t-phase">夺桥之后</li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">主张翻越夹金山：敌人认为红军不敢走雪山，正因为如此，走雪山才能出其不意，与红四方面军会合。</div>
+  <div class="t-said">夺桥后提出翻越夹金山：敌人认为红军不敢走雪山，正因为如此，走雪山才能出其不意，与红四方面军会合。</div>
 </li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">部署北上路线与部队休整，强调必须抢在敌人合围之前行动。</div>
+  <div class="t-said">部署北上路线与部队休整，强调必须抢在敌人合围之前行动；把伤病员和辎重安排先行，避免拖慢主力。</div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">陈云</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">受命赴上海恢复白区党组织，并设法与共产国际取得联系。</div>
+  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">朱德</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">要求各军团清点棉衣、粮食，准备翻越雪山；先派先遣队探路，找当地向导，不能让部队在雪线上久留。</div>
+</li><li class="t-phase">陈云赴上海</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">陈云</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">受命赴上海恢复白区党组织，并设法与共产国际取得联系；化装成商人，从泸定出发，经重庆转上海。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">刘伯承</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">与聂荣臻率后续部队赶到桥头，与两岸红军会合；组织部队休整和渡河后续工作，安排伤员转运。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">聂荣臻</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">负责后续部队的政治动员，强调夺桥之后不能松劲；要求各团清点人员、补充粮弹，准备翻越夹金山。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">07</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">支持北上与红四方面军会合；提出尽快恢复白区党组织，把陈云赴上海的决定落实为具体联络安排。</div>
 </li></ol>
   <p class="m-after"><b>会后</b>　会议同时决定，陈云赴上海恢复白区党组织，并设法与共产国际取得联系。陈云化装成商人，从泸定出发，经重庆、上海，后来辗转到了莫斯科。</p>
   <div class="t-history"><h3>史料对照</h3><p>“1935年5月29日，红四团二十二名勇士飞夺泸定桥；5月31日，中央政治局常委会议在泸定召开，决定红军北上翻越夹金山，并派陈云赴上海。”<span class="t-note">泸定会议</span></p></div>
@@ -458,15 +644,30 @@ a:hover{border-bottom-color:var(--red)}
   <dl class="m-meta"><div><dt>时间</dt><dd>1935年6月26日—28日</dd></div><div><dt>地点</dt><dd>四川懋功（今小金）两河口</dd></div><div><dt>在场</dt><dd>毛泽东、周恩来、朱德、张闻天、张国焘、博古、王稼祥、刘少奇等</dd></div><div><dt>议题</dt><dd>红一、红四方面军会师后的战略方针：北上还是南下</dd></div></dl>
   <p class="m-decision"><b>会议决定</b>通过《关于一、四方面军会合后的战略方针的决定》：北上建立川陕甘根据地；制定松潘战役计划；6月29日常委会增补张国焘为军委副主席，陈昌浩、徐向前为军委委员。</p>
   <p class="m-context"><b>剧情</b>　懋功会师后，两支红军在雪山脚下会合，战士抱头痛哭。会师之后，问题立刻来了：往哪里走？</p>
-  <ol class="t-list"><li class="t-line summary">
+  <ol class="t-list"><li class="t-phase">会师后的分歧</li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">作战略方针报告：北上建立川陕甘根据地，争取苏维埃运动在西北的发展。</div>
+  <div class="t-said">作战略方针报告：北上建立川陕甘根据地，争取苏维埃运动在西北的发展；强调这是两军会师后的中心任务。<span class="lnote">战略报告</span></div>
 </li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">张国焘</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">在会上没有公开反对北上方针，但会后态度转变，公开质疑中央决策，主张南下或西进川康。</div>
+  <div class="t-said">提出南下或西进川康：四方面军八万余人，需要休整和补给；认为北上会与胡宗南主力硬碰，风险太大。</div>
 </li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">坚持北上：川陕甘地区敌人力量薄弱，地形有利，可以建立根据地，也能直接威胁蒋介石的统治中心。</div>
+  <div class="t-said">坚持北上：川陕甘地区敌人力量薄弱、地形有利，可以建立根据地，也能直接威胁蒋介石的统治中心。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">回应张国焘：南下川康地广人稀、补给困难，西进青海更是退却；只有北上才有发展空间。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">朱德</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">支持北上，强调两军会师后必须统一指挥、统一行动；不能各自为战，更不能把兵力当成讨价还价的筹码。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">博古</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">支持北上方针，认为应尽快夺取松潘、打开北上通道；对张国焘的保留态度表示担忧。</div>
+</li><li class="t-phase">决议与会后</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">07</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">综合多数意见，通过《关于一、四方面军会合后的战略方针的决定》：北上建立川陕甘根据地，制定松潘战役计划。<span class="lnote">会议决议</span></div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">08</span><span class="t-speaker">张国焘</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">会上没有公开反对，表示服从多数；会后却对部下说，中央红军只剩下这么点人，凭什么指挥四方面军。<span class="lnote">会后</span></div>
 </li></ol>
   <p class="m-after"><b>会后</b>　会议通过了北上方针，也给了张国焘军委副主席的职务。会议表面上达成一致，但分歧没有解决。会后张国焘对部下说，中央红军只剩下这么点人，凭什么指挥四方面军。</p>
   <div class="t-history"><h3>史料对照</h3><p>“两河口会议通过北上建立川陕甘根据地的方针，制定松潘战役计划；6月29日常委会增补张国焘为军委副主席。”<span class="t-note">两河口会议</span></p></div>
@@ -477,18 +678,30 @@ a:hover{border-bottom-color:var(--red)}
   <dl class="m-meta"><div><dt>时间</dt><dd>1935年7月18日政治局常委会议；7月21日—22日政治局会议</dd></div><div><dt>地点</dt><dd>四川芦花（今黑水）</dd></div><div><dt>在场</dt><dd>毛泽东、周恩来、朱德、张闻天、张国焘、博古、王稼祥、邓发、凯丰、徐向前、陈昌浩等</dd></div><div><dt>议题</dt><dd>组织问题：红军总政委的人选；四方面军的工作</dd></div></dl>
   <p class="m-decision"><b>会议决定</b>张国焘出任红军总政委，周恩来调中央工作；会议同时讨论并肯定了四方面军的成绩，也指出了其工作中的问题。</p>
   <p class="m-context"><b>剧情</b>　张国焘要权。他的理由很直接：四方面军八万多人，中央红军只有两万多，统一指挥不能只挂名。中央开会研究组织问题。</p>
-  <ol class="t-list"><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">主动提出让出红军总政委职务，理由是身体不好、需要集中精力处理中央其他工作。</div>
-</li><li class="t-line quote">
-  <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">周恩来</span><span class="t-tag">剧</span></div>
-  <div class="t-said">“可是现在红军总政委。”<span class="lnote">据剧照字幕</span></div>
+  <ol class="t-list"><li class="t-phase">要权</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">张国焘</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">提出统一指挥不能只挂名：四方面军八万多人，中央红军只有两万多，指挥机构必须相应调整。</div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">张国焘</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">要求统一指挥，认为四方面军兵力多，中央的指挥机构必须相应调整。</div>
+  <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">张国焘</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">进一步提出由徐向前任副总司令、陈昌浩任总政委，毛泽东和周恩来只设军事常委岗位，不直接参与一线指挥。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">主动提出让出红军总政委职务，理由是自己身体不好，也需要集中精力处理中央其他工作。</div>
 </li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">同意组织调整，但强调总政委是党给的责任，必须服从党的路线，不能把兵权当作筹码。</div>
+  <div class="t-said">同意组织调整，但强调总政委是党给的责任，必须服从党的路线，不能把兵权当成筹码。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">朱德</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">强调任命必须经政治局集体讨论，不能由个人私下交易；军队必须听党指挥。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">徐向前</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">表示服从中央决定，希望两军尽快统一行动；对张国焘的夺权做法保持距离。</div>
+</li><li class="t-phase">任命</li><li class="t-line quote">
+  <div class="t-cue"><span class="t-no">07</span><span class="t-speaker">周恩来</span><span class="t-tag">剧</span></div>
+  <div class="t-said">“可是现在红军总政委。”<span class="lnote">据剧照字幕</span></div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">08</span><span class="t-speaker">张国焘</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">接受任命，但随后又提出大幅增加政治局委员人数，企图安插自己的力量；中央拒绝了这个涉及根本组织原则的提议。<span class="lnote">会后</span></div>
 </li></ol>
   <p class="m-after"><b>会后</b>　7月18日的常委会决定张国焘任红军总政委。周恩来把任命文件递给张国焘，说了一句“可是现在红军总政委”。职务给了张国焘，但中央强调总政委必须服从党的路线。</p>
   <div class="t-history"><h3>史料对照</h3><p>“1935年7月18日，中央政治局常委会议决定张国焘任红军总政委，周恩来调中央工作；7月21日至22日，政治局会议讨论四方面军工作。”<span class="t-note">芦花会议</span></p></div>
@@ -499,15 +712,30 @@ a:hover{border-bottom-color:var(--red)}
   <dl class="m-meta"><div><dt>时间</dt><dd>1935年8月4日—6日</dd></div><div><dt>地点</dt><dd>四川松潘毛儿盖·沙窝寨</dd></div><div><dt>在场</dt><dd>毛泽东、张闻天、周恩来、朱德、张国焘、陈昌浩、徐向前、博古、王稼祥、邓发、凯丰等</dd></div><div><dt>议题</dt><dd>一、四方面军会合后的政治形势与任务；组织增补；夏洮战役</dd></div></dl>
   <p class="m-decision"><b>会议决定</b>通过《中央关于一、四方面军会合后的政治形势与任务的决议》；增补陈昌浩、周纯全为政治局委员；决定分左右两路北上，实施夏洮战役计划，重申党对军队的绝对领导。</p>
   <p class="m-context"><b>剧情</b>　沙窝会议开了三天。会议只安排张国焘和几名核心领导进入会场，其余人员在院外等候。张国焘带来了一个名单，要求增补四方面军的干部进入中央政治局。四方面军人数多、战功大，中央领导机构里应该有他们的代表。张国焘则希望获得多数席位。</p>
-  <ol class="t-list"><li class="t-line summary">
+  <ol class="t-list"><li class="t-phase">增补名单</li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">张国焘</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">要求增补四方面军干部进入中央政治局，认为中央领导机构必须反映四方面军的地位和实力。</div>
+  <div class="t-said">带来一份四方面军干部名单，要求增补进中央政治局；认为四方面军人数多、战功大，领导机构里应该有他们的代表。</div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">张国焘</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">希望借增补获得多数席位，改变中央领导格局；会议只安排核心领导入场，其余人员在院外等候。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
   <div class="t-said">同意适当增补，但坚持不能改变中央的领导格局；团结为主，原则不能让。</div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">主持会议，通过关于一、四方面军会合后政治形势与任务的决议。</div>
+  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">主持会议，逐条讨论名单；提出增补人数要有边界，不能按兵力多少分配政治局席位。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">陈昌浩</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">代表四方面军发言，支持增补，也表态服从中央的北上方针；希望两军隔阂尽快消除。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">徐向前</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">强调部队需要团结，赞成增补但要有利于指挥；不主张把组织问题变成争论焦点。</div>
+</li><li class="t-phase">政治形势决议</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">07</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">提出增补陈昌浩、周纯全为政治局委员的方案；各方反复商议后接受。<span class="lnote">组织方案</span></div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">08</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">通过《中央关于一、四方面军会合后的政治形势与任务的决议》；重申党对军队的绝对领导，批评“枪指挥党”的倾向。<span class="lnote">会议决议</span></div>
 </li></ol>
   <p class="m-after"><b>会后</b>　毛泽东同意增补，但坚持不能改变中央的领导格局。双方反复商议，最终增补陈昌浩、周纯全为政治局委员。会议通过了关于形势与任务的决议，决定分左右两路北上，实施夏洮战役计划。</p>
   <div class="t-history"><h3>史料对照</h3><p>“沙窝会议增补陈昌浩、周纯全为中央政治局委员，通过《中央关于一、四方面军会合后的政治形势与任务的决议》，确定夏洮战役计划。”<span class="t-note">沙窝会议</span></p></div>
@@ -518,15 +746,27 @@ a:hover{border-bottom-color:var(--red)}
   <dl class="m-meta"><div><dt>时间</dt><dd>1935年8月20日</dd></div><div><dt>地点</dt><dd>四川松潘毛儿盖</dd></div><div><dt>在场</dt><dd>毛泽东、张闻天、博古、王稼祥、陈昌浩、徐向前、李富春、聂荣臻、林彪等；周恩来重病未出席</dd></div><div><dt>议题</dt><dd>左路军北上后的行动方向：东进陕甘，还是西进青宁</dd></div></dl>
   <p class="m-decision"><b>会议决定</b>通过《关于目前战略方针之补充决定》：红军主力向东，向陕甘边界发展，创造川陕甘根据地。</p>
   <p class="m-context"><b>剧情</b>　毛儿盖会议召开时，周恩来病倒了。高烧、昏迷，肝脓肿，医生治疗困难。毛泽东守在他床边，用湿毛巾给他降温。会议同时讨论红军往东还是往西。</p>
-  <ol class="t-list"><li class="t-line summary">
+  <ol class="t-list"><li class="t-phase">东进还是西进</li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">主张东进陕甘：敌人力量薄弱，地形有利，可以创造川陕甘根据地；西进青宁，地广人稀，补给困难。</div>
+  <div class="t-said">主张东进陕甘：敌人力量薄弱、地形有利，可以创造川陕甘根据地；西进青宁，地广人稀、补给困难。</div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">陈昌浩</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">代表四方面军与会，听取中央意见，最终同意东进方针。</div>
+  <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">指出红军主力必须打出草地边缘，不能困在松潘以西；东进才能靠近抗日前线，争取政治上的主动。</div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">徐向前</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">支持东进，认为部队需要打出去，不能困在草地边缘。</div>
+  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">陈昌浩</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">代表四方面军与会，起初对东进有保留，担心与胡宗南硬碰；听取中央分析后，同意东进方针。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">徐向前</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">支持东进，认为部队需要打出去，不能困在草地边缘；愿意率部承担开路任务。</div>
+</li><li class="t-phase">四方面军干部</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">主持讨论，强调会议要解决行动方向，不要纠缠组织问题；支持毛泽东的东进方案。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">博古</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">支持东进，提出部队要轻装、加快行军，避免在草地边缘久留；建议把行动方向尽快电告左路军。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">07</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">因肝脓肿高烧昏迷，未出席会议；会前仍关心部队行动方向，支持主力东进。<span class="lnote">缺席</span></div>
 </li></ol>
   <p class="m-after"><b>会后</b>　会议通过了东进的决定。周恩来因肝脓肿重病，没有出席会议。</p>
   <div class="t-history"><h3>史料对照</h3><p>“毛儿盖会议通过《关于目前战略方针之补充决定》，确定红军主力向东、向陕甘边界发展。周恩来因肝脓肿重病，未出席会议。”<span class="t-note">毛儿盖会议</span></p></div>
@@ -537,18 +777,30 @@ a:hover{border-bottom-color:var(--red)}
   <dl class="m-meta"><div><dt>时间</dt><dd>1935年9月2日巴西政治局会议；9月8日牙弄会议；9月9日巴西紧急会议；9月12日俄界会议</dd></div><div><dt>地点</dt><dd>四川巴西（今若尔盖）、甘肃迭部俄界</dd></div><div><dt>在场</dt><dd>毛泽东、张闻天、周恩来、博古、王稼祥、陈昌浩、徐向前等；张国焘在左路军</dd></div><div><dt>议题</dt><dd>北上还是南下；如何处理张国焘的分裂行为</dd></div></dl>
   <p class="m-decision"><b>会议决定</b>中央率红三军、军委纵队连夜北上；俄界会议通过《关于张国焘同志的错误的决定》，仍称其为同志；红军缩编为中国工农红军陕甘支队。</p>
   <p class="m-context"><b>剧情</b>　张国焘电令右路军南下，并且要求右路军中的四方面军部队一起行动。叶剑英先看到电报，连夜报告毛泽东。中央在巴西召开紧急会议，决定立即率红三军和军委纵队北上，脱离险境。</p>
-  <ol class="t-list"><li class="t-line summary">
+  <ol class="t-list"><li class="t-phase">巴西紧急会议</li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">叶剑英</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">先看到张国焘的电报，连夜报告毛泽东，为中央争取了北上的时间。</div>
+  <div class="t-said">先看到张国焘要求右路军南下的电报，连夜报告毛泽东；为中央争取了处置时间。</div>
 </li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">在巴西紧急会议上决定连夜北上，率中央机关脱离险境。</div>
-</li><li class="t-line quote">
-  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">毛泽东</span><span class="t-tag">剧</span></div>
-  <div class="t-said">“南下是没有出路的。”<span class="lnote">对四方面军干部的讲话</span></div>
+  <div class="t-said">在巴西紧急会议上决定率红三军和军委纵队连夜北上，脱离险境；对外称外出打粮，避免红军内部发生冲突。</div>
 </li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">陈昌浩</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">坚持执行张国焘的南下命令，与中央北上方针分道扬镳；会后率部南下。</div>
+</li><li class="t-phase">连夜北上</li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">彭德怀</span><span class="t-tag">纪要</span></div>
   <div class="t-said">率红三军掩护中央北上；俄界会议后任陕甘支队司令员。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">李德</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">随中央北上，途中指责张国焘违抗中央命令；李特追来阻拦时，他站在中央一边。</div>
+</li><li class="t-line quote">
+  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">毛泽东</span><span class="t-tag">剧</span></div>
+  <div class="t-said">“南下是没有出路的。”<span class="lnote">对四方面军干部的讲话</span></div>
+</li><li class="t-phase">俄界会议</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">07</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">在俄界会议上作报告，通过《关于张国焘同志的错误的决定》；仍称张国焘为同志，希望他改正错误。<span class="lnote">俄界会议</span></div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">08</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">提出红军缩编为中国工农红军陕甘支队，彭德怀任司令员、毛泽东任政委；继续北上，打开甘南通道。</div>
 </li></ol>
   <p class="m-after"><b>会后</b>　9月12日，中央在俄界开会。会议通过《关于张国焘同志的错误的决定》，仍然称张国焘为同志，希望他能改正错误。红军缩编为陕甘支队，彭德怀任司令员，毛泽东任政委。</p>
   <div class="t-history"><h3>史料对照</h3><p>“哪有红军打红军的道理！”<span class="t-note">史料记载，剧中第 45 集亦有呈现</span></p><p>“1935年9月9日，中央率红三军、军委纵队从巴西连夜北上；9月12日俄界会议通过《关于张国焘同志的错误的决定》，红军缩编为陕甘支队。”<span class="t-note">巴西与俄界</span></p></div>
@@ -559,15 +811,33 @@ a:hover{border-bottom-color:var(--red)}
   <dl class="m-meta"><div><dt>时间</dt><dd>1935年9月27日（部分资料记为26日）；10月22日吴起镇会议</dd></div><div><dt>地点</dt><dd>甘肃通渭榜罗镇；陕西吴起镇</dd></div><div><dt>在场</dt><dd>毛泽东、张闻天、周恩来、博古、王稼祥、彭德怀、贾拓夫等</dd></div><div><dt>议题</dt><dd>长征的落脚点：陕北</dd></div></dl>
   <p class="m-decision"><b>会议决定</b>确定把陕北作为领导中国革命的大本营；10月19日中央红军到达吴起镇，10月22日吴起镇会议宣告中央红军长征结束。</p>
   <p class="m-context"><b>剧情</b>　红军突破腊子口，到达哈达铺。部队在镇上找到几份国民党的报纸，上面登着陕北红军和根据地的消息。毛泽东注意到：原来陕北还有一块根据地。</p>
-  <ol class="t-list"><li class="t-line summary">
+  <ol class="t-list"><li class="t-phase">哈达铺报纸</li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">从报纸上得知陕北有红军和根据地，提出把陕北作为领导中国革命的大本营。</div>
+  <div class="t-said">在哈达铺从国民党报纸上得知陕北还有红军和根据地，提出把陕北作为领导中国革命的大本营。</div>
 </li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">支持落脚陕北，认为这里群众基础好、地形有利，可以发展革命力量。</div>
+  <div class="t-said">支持落脚陕北，认为这里群众基础好、地形有利，可以发展革命力量；主张尽快与陕北红军会合。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">贾拓夫</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">向中央汇报陕北敌情、民情和根据地情况；建议部队沿葫芦河向陕北开进，避免与国民党主力纠缠。</div>
+</li><li class="t-phase">榜罗镇决定</li><li class="t-line quote">
+  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">毛泽东</span><span class="t-tag">剧</span></div>
+  <div class="t-said">“陕北是抗日的前线。”<span class="lnote">榜罗镇会议上的讲话</span></div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">说明到陕北既能落脚、又能抗日；要求部队做好与陕北红军会合的准备，恢复与当地党组织的联系。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">部署部队北上路线和物资准备；强调到达陕北后要立即恢复与当地党组织的联系，安排好伤员的治疗。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">07</span><span class="t-speaker">彭德怀</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">率陕甘支队负责军事指挥，支持落脚陕北；部署部队向吴起镇方向前进，准备与陕北红军会合。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">08</span><span class="t-speaker">博古</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">支持落脚陕北，认为应尽快与陕北红军会合，避免在甘南久留；赞成把中央机关和部队带到相对安全的根据地。</div>
 </li></ol>
   <p class="m-after"><b>会后</b>　10月19日，中央红军到达吴起镇。10月22日，中央召开吴起镇会议，宣告中央红军长征结束。中央红军从1934年10月出发，到1935年10月到达吴起镇，历时一年。</p>
-  <div class="t-history"><h3>史料对照</h3><p>“陕北是抗日的前线。”<span class="t-note">榜罗镇会议上的讲话</span></p><p>“1935年9月27日，榜罗镇会议确定落脚陕北；10月19日中央红军到达吴起镇；10月22日吴起镇会议宣告中央红军长征结束。”<span class="t-note">落脚陕北</span></p></div>
+  <div class="t-history"><h3>史料对照</h3><p>“1935年9月27日，榜罗镇会议确定落脚陕北；10月19日中央红军到达吴起镇；10月22日吴起镇会议宣告中央红军长征结束。”<span class="t-note">落脚陕北</span></p></div>
 </section><section class="meeting" id="m-xiasivan">
   <p class="m-kicker">第 贰拾 场 · 第 50 集</p>
   <h2>下寺湾：西北军委与整编</h2>
@@ -575,15 +845,33 @@ a:hover{border-bottom-color:var(--red)}
   <dl class="m-meta"><div><dt>时间</dt><dd>1935年11月2日—3日</dd></div><div><dt>地点</dt><dd>陕西甘泉下寺湾</dd></div><div><dt>在场</dt><dd>毛泽东、周恩来、张闻天、博古、彭德怀、贾拓夫等</dd></div><div><dt>议题</dt><dd>成立西北军委；恢复红一方面军番号；粉碎国民党军对陕北的“围剿”</dd></div></dl>
   <p class="m-decision"><b>会议决定</b>成立西北革命军事委员会，毛泽东任主席，周恩来、彭德怀任副主席；恢复红一方面军番号，彭德怀任司令员，毛泽东任政委；部署直罗镇战役。</p>
   <p class="m-context"><b>剧情</b>　中央红军到达陕北，与红十五军团会合。两支队伍番号不同、建制不同，必须统一指挥。下寺湾会议解决了这个问题：成立西北军委，恢复红一方面军番号。</p>
-  <ol class="t-list"><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">部署部队整编与后勤补给，协调红一方面军与红十五军团的会合。</div>
+  <ol class="t-list"><li class="t-phase">会师与整编</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">提出成立西北革命军事委员会，统一指挥陕北红军和中央红军；恢复红一方面军番号。</div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">彭德怀</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">任红一方面军司令员，指挥直罗镇战役。</div>
+  <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">部署部队整编与后勤补给，协调红一方面军与红十五军团的会合；把陕北作为长期落脚点。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">彭德怀</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">任红一方面军司令员，提出先打直罗镇、打开陕北局面；随后指挥直罗镇战役。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">徐海东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">率红十五军团与中央红军会合，汇报部队情况；支持统一指挥和整编。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">支持成立西北军委和恢复红一方面军番号；强调陕北根据地来之不易，必须先把指挥体系统一起来。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">博古</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">赞成整编方案，提出尽快恢复地方工作与群众组织；认为红军要在陕北站稳脚，不能只靠军事行动。</div>
+</li><li class="t-phase">直罗镇</li><li class="t-line quote">
+  <div class="t-cue"><span class="t-no">07</span><span class="t-speaker">毛泽东</span><span class="t-tag">剧</span></div>
+  <div class="t-said">“我们要打下直罗镇，为党中央把全国革命大本营放在西北，举行一个奠基礼。”<span class="lnote">下寺湾会议前后的部署</span></div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">08</span><span class="t-speaker">与会者</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">决定成立西北军委，毛泽东任主席，周恩来、彭德怀任副主席；恢复红一方面军番号。<span class="lnote">会议决定</span></div>
 </li></ol>
   <p class="m-after"><b>会后</b>　下寺湾会议开得很短，会后主要是整编、补给和换装。长征走了一年，部队减员严重。毛泽东说，有了陕北这块根据地，红军就能站住脚，就能发展。</p>
-  <div class="t-history"><h3>史料对照</h3><p>“我们要打下直罗镇，为党中央把全国革命大本营放在西北，举行一个奠基礼。”<span class="t-note">下寺湾会议前后的部署</span></p><p>“1935年11月3日，下寺湾会议决定成立西北革命军事委员会，毛泽东任主席，周恩来、彭德怀任副主席；恢复红一方面军番号。11月下旬取得直罗镇战役胜利。”<span class="t-note">下寺湾会议</span></p></div>
+  <div class="t-history"><h3>史料对照</h3><p>“1935年11月3日，下寺湾会议决定成立西北革命军事委员会，毛泽东任主席，周恩来、彭德怀任副主席；恢复红一方面军番号。11月下旬取得直罗镇战役胜利。”<span class="t-note">下寺湾会议</span></p></div>
 </section><section class="meeting" id="m-wayaobao">
   <p class="m-kicker">第 贰拾壹 场 · 第 53—54 集</p>
   <h2>瓦窑堡：抗日民族统一战线</h2>
@@ -591,21 +879,39 @@ a:hover{border-bottom-color:var(--red)}
   <dl class="m-meta"><div><dt>时间</dt><dd>1935年12月17日—25日</dd></div><div><dt>地点</dt><dd>陕西子长瓦窑堡</dd></div><div><dt>在场</dt><dd>毛泽东、张闻天、周恩来、博古、刘少奇、邓发、凯丰、李维汉等</dd></div><div><dt>议题</dt><dd>抗日民族统一战线；党的策略路线；军事战略</dd></div></dl>
   <p class="m-decision"><b>会议决定</b>通过《关于目前政治形势与党的任务决议》，确定建立抗日民族统一战线；通过《关于军事战略问题的决议》，确定东征山西、对日作战的方向。会后毛泽东作《论反对日本帝国主义的策略》报告。</p>
   <p class="m-context"><b>剧情</b>　瓦窑堡会议是长征结束后中央召开的一次重要会议。张闻天主持，毛泽东作报告。中心议题是：面对日本侵略，中国共产党应采取什么政策。</p>
-  <ol class="t-list"><li class="t-line summary">
+  <ol class="t-list"><li class="t-phase">传达国际指示</li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">主持会议，支持建立抗日民族统一战线，强调党必须适应形势变化调整策略。</div>
+  <div class="t-said">主持瓦窑堡会议，提出中心议题：日本侵略步步紧逼，党的策略必须从关门主义转向广泛统一战线。</div>
 </li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">林育英</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">传达共产国际七大精神，指出日本企图把中国变为独占殖民地，党必须反对关门主义，团结一切可以联合的抗日力量。</div>
+  <div class="t-said">传达共产国际七大精神：日本企图把中国变为独占殖民地，党必须反对关门主义，团结一切可以联合的抗日力量。<span class="lnote">传达</span></div>
 </li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">作报告，提出建立广泛的抗日民族统一战线，反对关门主义；把朋友搞得多多的，把敌人搞得少少的。</div>
+  <div class="t-said">作报告，提出建立广泛的抗日民族统一战线，把工人、农民、小资产阶级、民族资产阶级乃至一部分地主买办都团结起来。</div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">凯丰</span><span class="t-tag">纪要</span></div>
+  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">强调“把朋友搞得多多的，把敌人搞得少少的”；批评党内长期存在的关门主义。</div>
+</li><li class="t-phase">统一战线</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">凯丰</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">支持统一战线，认为党的核心目标是抗日；赞成尽快确定新的策略路线，不再沿用关门主义的做法。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">李德</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">对统一战线有保留，主张先巩固根据地；担心与国民党合作会丧失党的独立性。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">07</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">回应争论：形势已经变化，策略必须调整；不能因为过去的失败就拒绝一切合作。</div>
+</li><li class="t-phase">东征争论</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">08</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">会议后半段提出东征山西：红军不能固守陕北，要把国内战争同民族战争结合起来，推动抗日。<span class="lnote">军事战略</span></div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">09</span><span class="t-speaker">凯丰</span><span class="t-tag">纪要</span></div>
   <div class="t-said">支持东征，认为党的核心目标是抗日，部队就应当朝抗日前线走。</div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">李德</span><span class="t-tag">纪要</span></div>
+  <div class="t-cue"><span class="t-no">10</span><span class="t-speaker">李德</span><span class="t-tag">纪要</span></div>
   <div class="t-said">主张先巩固根据地防御，再向外发展，对东征的风险表示担忧。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">11</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">综合多数意见，通过《关于目前政治形势与党的任务决议》和《关于军事战略问题的决议》。<span class="lnote">会议决议</span></div>
 </li></ol>
   <p class="m-after"><b>会后</b>　会议的后半段转向军事战略。毛泽东提出，红军不能固守陕北，应当东征山西，把国内战争同民族战争结合起来，推动抗日。凯丰支持，认为党的核心目标是抗日，部队就应当朝抗日前线走；李德则主张先巩固根据地防御，再向外发展。争论持续了几天，会议最终通过东征方针。</p>
   <div class="t-history"><h3>史料对照</h3><p>“瓦窑堡会议通过《关于目前政治形势与党的任务决议》，确定抗日民族统一战线策略；12月27日，毛泽东在党的活动分子会议上作《论反对日本帝国主义的策略》报告。”<span class="t-note">瓦窑堡会议</span></p></div>
@@ -616,15 +922,27 @@ a:hover{border-bottom-color:var(--red)}
   <dl class="m-meta"><div><dt>时间</dt><dd>1936年3月20日—27日</dd></div><div><dt>地点</dt><dd>山西晋西地区（隰县、石楼一带；剧中作上贤村）</dd></div><div><dt>在场</dt><dd>毛泽东、张闻天、周恩来、博古、彭德怀、叶剑英等</dd></div><div><dt>议题</dt><dd>东征后的形势与任务；抗日民族统一战线；军事战略</dd></div></dl>
   <p class="m-decision"><b>会议决定</b>确定“停止内战、一致抗日”的方针；调整东征部署；会后红军回师陕北。</p>
   <p class="m-context"><b>剧情</b>　1936年2月，红军东征山西。一路宣传抗日，一路扩红筹款。阎锡山急电蒋介石求援，中央军开进山西。晋西会议就在这样的背景下召开。</p>
-  <ol class="t-list"><li class="t-line quote">
+  <ol class="t-list"><li class="t-phase">东征后的形势</li><li class="t-line quote">
   <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">博古</span><span class="t-tag">剧</span></div>
   <div class="t-said">“发动反日、反法西斯的伟大运动。”<span class="lnote">据剧照字幕</span></div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">强调东征的政治意义：向全国人民表明共产党和红军是真正抗日的；军事上适可而止，政治上继续进攻。</div>
+  <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">博古</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">认为红军东征已经把抗日旗帜打到山西，应继续扩大宣传，把反日、反法西斯的运动推向全国。</div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">支持“停止内战、一致抗日”的方针，推动与东北军、西北军的联络。</div>
+  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">强调东征的政治意义大于军事意义：向全国人民表明，共产党和红军是真正抗日的。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">提出军事上适可而止，避免与中央军决战；政治上继续高举抗日旗帜，推动统一战线。</div>
+</li><li class="t-phase">统一战线</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">支持“停止内战、一致抗日”的方针，推动与东北军、西北军的联络；主张把上层统战与群众工作结合。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">通报与张学良、杨虎城接触的进展；建议红军回师陕北后集中力量做统一战线工作。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">07</span><span class="t-speaker">彭德怀</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">汇报东征部队的伤亡和补给情况；支持回师陕北，避免在山西与国民党中央军硬拼。</div>
 </li></ol>
   <p class="m-after"><b>会后</b>　会议决定，在军事上适可而止，避免与中央军决战；在政治上继续高举抗日旗帜，推动统一战线。5月，红军回师陕北。</p>
   <div class="t-history"><h3>史料对照</h3><p>“1936年3月20日至27日，中央在晋西召开政治局会议，讨论统一战线与军事战略；5月红军回师陕北。”<span class="t-note">晋西会议</span></p></div>
@@ -635,18 +953,33 @@ a:hover{border-bottom-color:var(--red)}
   <dl class="m-meta"><div><dt>时间</dt><dd>1936年9月16日—18日</dd></div><div><dt>地点</dt><dd>甘肃岷县三十里铺</dd></div><div><dt>在场</dt><dd>张国焘、朱德、任弼时、贺龙、徐向前、陈昌浩、刘伯承等（中共中央西北局会议）</dd></div><div><dt>议题</dt><dd>红四方面军的行动方向：西进青海、甘西，还是北上会宁与红一方面军会合</dd></div></dl>
   <p class="m-decision"><b>会议决定</b>通过《通庄静会战役纲领》，决定北上与红一方面军会合；张国焘会后动摇，又主张西进，中央连电制止，最终恢复北上。</p>
   <p class="m-context"><b>剧情</b>　1936年9月，红四方面军到达甘肃。张国焘主张西进青海、甘西，到人少的地方去；朱德、任弼时、贺龙、徐向前等主张北上，与红一方面军会合。</p>
-  <ol class="t-list"><li class="t-line summary">
+  <ol class="t-list"><li class="t-phase">北上还是西进</li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">朱德</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">态度鲜明：必须北上，与红一方面军会合，不能再拖。</div>
+  <div class="t-said">态度鲜明：必须北上，与红一方面军会合，不能再拖；红军三大主力必须集中力量。</div>
 </li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">任弼时</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">支持北上，认为红军必须集中力量，不能分散西进。</div>
+  <div class="t-said">支持北上，认为红军必须集中力量，不能分散西进；主张尽快通过战役纲领。</div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">陈昌浩</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">此前一度支持张国焘，这次明确表示服从中央的北上指示，会议表决通过《通庄静会战役纲领》。</div>
+  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">贺龙</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">支持北上，强调部队连续行军作战，需要与主力会合休整；反对再向西兜圈子。</div>
 </li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">张国焘</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">会议表决通过后，他并未放弃西进念头，私下劝说陈昌浩支持西进，并赶往漳县前敌指挥部，要求重新制定西渡黄河计划。</div>
+  <div class="t-said">主张西进青海、甘西，到人少的地方去；认为北上会与国民党主力硬碰，风险太大。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">陈昌浩</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">此前一度支持张国焘，这次明确表示服从中央的北上指示；承认自己过去有盲目服从的错误。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">徐向前</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">主张北上，认为西渡黄河缺乏后方依托；支持会议通过《通庄静会战役纲领》。</div>
+</li><li class="t-phase">表决</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">07</span><span class="t-speaker">与会者</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">集体表决通过《通庄静会战役纲领》，决定红四方面军向定西、会宁、静宁一线北上。<span class="lnote">会议决定</span></div>
+</li><li class="t-phase">会后动摇</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">08</span><span class="t-speaker">张国焘</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">会后并未放弃西进念头，私下劝说陈昌浩支持西进，被拒绝；又赶往漳县前敌指挥部，要求重新制定西渡黄河计划。<span class="lnote">会后</span></div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">09</span><span class="t-speaker">朱德</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">与徐向前等坚持北上，中央连电制止张国焘；部队最终掉头北上，三大主力在会宁会师。</div>
 </li></ol>
   <p class="m-after"><b>会后</b>　10月9日，红一、红四方面军在会宁会师。</p>
   <div class="t-history"><h3>史料对照</h3><p>“1936年9月，中共中央西北局在岷州三十里铺开会，通过《通庄静会战役纲领》，决定北上；10月9日，红一、红四方面军在会宁会师。”<span class="t-note">岷州会议与会宁会师</span></p></div>
@@ -657,15 +990,30 @@ a:hover{border-bottom-color:var(--red)}
   <dl class="m-meta"><div><dt>时间</dt><dd>1936年12月13日、19日政治局会议；1937年1月13日中央机关迁延安</dd></div><div><dt>地点</dt><dd>陕西保安（今志丹）；西安</dd></div><div><dt>在场</dt><dd>毛泽东、张闻天、周恩来、博古、朱德、张国焘、凯丰等</dd></div><div><dt>议题</dt><dd>西安事变的方针：杀蒋，还是和平解决</dd></div></dl>
   <p class="m-decision"><b>会议决定</b>确定和平解决西安事变的方针，逼蒋抗日；派周恩来赴西安调停；1937年1月13日，中央机关迁驻延安。</p>
   <p class="m-context"><b>剧情</b>　1936年12月12日，张学良、杨虎城在西安扣留蒋介石。消息传到保安，会上意见分歧很大。有人主张杀蒋，有人主张公审，有人担心放虎归山。</p>
-  <ol class="t-list"><li class="t-line summary">
+  <ol class="t-list"><li class="t-phase">事变消息</li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">01</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">分析局势：蒋介石是南京政府的核心，杀了他会引发更大内乱，日本正好趁虚而入；主张和平解决，逼蒋抗日。</div>
+  <div class="t-said">分析局势：蒋介石是南京政府的核心，杀了他会引发更大的内乱，日本正好趁虚而入；主张和平解决，逼蒋抗日。</div>
 </li><li class="t-line summary">
   <div class="t-cue"><span class="t-no">02</span><span class="t-speaker">张闻天</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">支持和平解决方针，强调必须把民族矛盾放在阶级矛盾之上。</div>
+  <div class="t-said">支持和平解决方针，强调必须把民族矛盾放在阶级矛盾之上；不能把事变变成内战的导火索。</div>
 </li><li class="t-line summary">
-  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
-  <div class="t-said">受命赴西安调停，与张学良、杨虎城及南京方面谈判，推动事变和平解决。</div>
+  <div class="t-cue"><span class="t-no">03</span><span class="t-speaker">与会者</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">会上意见分歧很大：有人主张杀蒋，有人主张公审，有人担心放虎归山；最后多数同意和平解决。</div>
+</li><li class="t-phase">方针争论</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">04</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">受命赴西安调停，与张学良、杨虎城及南京方面谈判；提出停止内战、联共抗日的条件。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">05</span><span class="t-speaker">博古</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">支持和平解决，认为应利用事变推动国民党内部分化，争取抗日力量。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">06</span><span class="t-speaker">朱德</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">从军事角度分析：红军应保持戒备，防止亲日派借机发动内战；支持周恩来赴西安。</div>
+</li><li class="t-phase">和平解决</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">07</span><span class="t-speaker">毛泽东</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">确定和平解决方针，派周恩来赴西安；强调红军不参与扣蒋，也不趁乱扩大内战。</div>
+</li><li class="t-line summary">
+  <div class="t-cue"><span class="t-no">08</span><span class="t-speaker">周恩来</span><span class="t-tag">纪要</span></div>
+  <div class="t-said">在西安与张学良、杨虎城会谈，并与南京方面谈判；蒋介石被迫接受停止内战、联共抗日的条件。<span class="lnote">会后</span></div>
 </li></ol>
   <p class="m-after"><b>会后</b>　周恩来在西安与张学良、杨虎城会谈，并与南京方面谈判。蒋介石被迫接受停止内战、联共抗日的条件。1937年1月13日，中央机关迁驻延安。</p>
   <div class="t-history"><h3>史料对照</h3><p>“1936年12月13日、19日，中央政治局会议讨论西安事变，确定和平解决方针；周恩来赴西安调停；1937年1月13日中央机关迁驻延安。”<span class="t-note">西安事变</span></p></div>

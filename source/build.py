@@ -18,9 +18,13 @@ from content_ch_b import CHAPTERS_B
 from content_ch_c import CHAPTERS_C
 from content_ch_d import CHAPTERS_D
 from content_appendix import EXTRA_MEETINGS
+from content_detail import DETAIL
 
 CHAPTERS = CHAPTERS_A + CHAPTERS_B + CHAPTERS_C + CHAPTERS_D
+for _c in CHAPTERS:
+    _c["detail"] = DETAIL.get(_c["id"], [])
 assert len(CHAPTERS) == 24, len(CHAPTERS)
+DETAIL_COUNT = sum(len([l for l in c["detail"] if l.get("k") != "history"]) for c in CHAPTERS)
 
 ACT_CN = {1: "一", 2: "二", 3: "三", 4: "四", 5: "五"}
 ACT_LABEL = {n: "卷" + c for n, c in ACT_CN.items()}
@@ -104,10 +108,16 @@ def line_parts(l):
 
 
 def render_detail(c):
-    spoken = [l for l in c["lines"] if l.get("k") != "history"]
-    history = [l for l in c["lines"] if l.get("k") == "history"]
+    entries = c.get("detail") or c["lines"]
+    spoken = [l for l in entries if l.get("k") != "history"]
+    history = [l for l in entries if l.get("k") == "history"]
     rows = []
+    last_phase = None
     for i, l in enumerate(spoken, 1):
+        phase = l.get("phase")
+        if phase and phase != last_phase:
+            rows.append(f'<div class="screen-phase"><span>{esc(phase)}</span></div>')
+            last_phase = phase
         kind, cls, tag, text, note = line_parts(l)
         rows.append(f'''<div class="screen-line {cls}">
   <div class="screen-cue"><span class="screen-no">{i:02d}</span><span class="screen-speaker">{esc(l["s"])}</span><span class="tag">{tag}</span></div>
@@ -125,7 +135,7 @@ def render_detail(c):
         after = f'<div class="screen-after"><b>会后</b>{esc(c["scene"][-1])}</div>'
     return f'''<div class="screen">
   <div class="screen-meta"><span>{esc(c["ep_label"])}</span><span>{esc(c["date"])}</span><span>{esc(c["place"])}</span></div>
-  <p class="screen-hint">按剧集呈现整理的发言明细 · 非逐字台本</p>
+  <p class="screen-hint">按会议进程整理的发言纪要 · 非逐字台本</p>
   <div class="screen-context"><b>剧情</b>{esc(c["scene"][0])}</div>
   <div class="screen-lines">{''.join(rows)}</div>
   {after}
@@ -317,7 +327,7 @@ def render_chapter(c, prev_c, next_c):
     <div class="scene reveal">{scene}</div>
     <div class="transcript reveal" data-transcript>
       <div class="t-head">
-        <div class="t-title"><h3>台词 · TRANSCRIPT</h3><span>剧=剧集原话 · 纪要=剧情要点 · 史料=党史引文</span></div>
+        <div class="t-title"><h3>台词 · TRANSCRIPT</h3><span>剧=剧集原话 · 纪要=发言要点 · 史料=党史引文</span></div>
         {tabs}
       </div>
       <div class="t-pane is-active" id="pane-{cid}-summary" data-pane="summary" role="tabpanel" aria-labelledby="tab-{cid}-summary">
@@ -465,10 +475,16 @@ def render_transcript_doc():
     for c in CHAPTERS:
         meta = "".join(
             f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in c["dossier"])
-        spoken = [l for l in c["lines"] if l.get("k") != "history"]
-        history = [l for l in c["lines"] if l.get("k") == "history"]
+        entries = c.get("detail") or c["lines"]
+        spoken = [l for l in entries if l.get("k") != "history"]
+        history = [l for l in entries if l.get("k") == "history"]
         rows = []
+        last_phase = None
         for i, l in enumerate(spoken, 1):
+            phase = l.get("phase")
+            if phase and phase != last_phase:
+                rows.append(f'<li class="t-phase">{esc(phase)}</li>')
+                last_phase = phase
             kind, cls, tag, text, note = line_parts(l)
             rows.append(f'''<li class="t-line {cls}">
   <div class="t-cue"><span class="t-no">{i:02d}</span><span class="t-speaker">{esc(l["s"])}</span><span class="t-tag">{tag}</span></div>
@@ -514,9 +530,10 @@ def render_transcript_doc():
     <p class="cover-kicker">THE GREAT LONG MARCH · TRANSCRIPT · 1934—1937</p>
     <h1>伟大的长征</h1>
     <h2>会议台词明细</h2>
-    <p class="cover-lead">二十四场会议，按剧中时间顺序整理。每一场保留会议档案、发言顺序、台词标注与会议决定。纯文字排版，不含剧照，便于阅读、打印与引用。</p>
+    <p class="cover-lead">二十四场会议，按剧中时间顺序整理。每一场保留会议档案、会议进程、逐条发言与会议决定；{DETAIL_COUNT} 段发言按报告、交锋、表决和会后展开。纯文字排版，不含剧照，便于阅读、打印与引用。</p>
     <div class="cover-meta">
       <span><b>24</b> 场会议</span>
+      <span><b>{DETAIL_COUNT}</b> 段发言</span>
       <span><b>60</b> 集剧集</span>
       <span><b>1934.1—1937.1</b></span>
       <span>整理于 {esc(META["compiled"])}</span>
@@ -529,7 +546,7 @@ def render_transcript_doc():
 
   <nav class="toc" id="toc">
     <h2>目录</h2>
-    <p>点击任意一场，跳到该场台词。文中“剧”为剧集原话，“纪要”为剧情要点，“史料”引自党史文献。</p>
+    <p>点击任意一场，跳到该场明细。文中“剧”为剧集原话，“纪要”为按会议进程整理的发言要点，“史料”引自党史文献。</p>
     <ol class="toc-list">{toc}</ol>
   </nav>
 
