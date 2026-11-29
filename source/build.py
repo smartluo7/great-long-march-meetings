@@ -26,6 +26,22 @@ for _c in CHAPTERS:
 assert len(CHAPTERS) == 24, len(CHAPTERS)
 DETAIL_COUNT = sum(len([l for l in c["detail"] if l.get("k") != "history"]) for c in CHAPTERS)
 
+REPO_URL = "https://github.com/smartluo7/great-long-march-meetings"
+REPO_NAME = "smartluo7/great-long-march-meetings"
+GITHUB_ICON = ('<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">'
+               '<path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 '
+               '0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53'
+               '.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 '
+               '0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27'
+               'c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95'
+               '.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>')
+
+
+def repo_link(cls):
+    return f'''<a class="{cls}" href="{REPO_URL}" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 打开项目仓库">
+  {GITHUB_ICON}<span>GitHub 仓库</span><em>{REPO_NAME}</em><i>↗</i>
+</a>'''
+
 ACT_CN = {1: "一", 2: "二", 3: "三", 4: "四", 5: "五"}
 ACT_LABEL = {n: "卷" + c for n, c in ACT_CN.items()}
 ACT_IMG = {1: "ep09_2.jpg", 2: "ep17_1.jpg", 3: "ep42_1.jpg", 4: "ep47_1.jpg", 5: "ep60_2.jpg"}
@@ -180,6 +196,7 @@ def render_hero():
       </div>
     </div>
     {download_buttons("hero-actions")}
+    {repo_link("repo-link hero-repo")}
   </div>
   <div class="hero-meta" aria-hidden="true">THE GREAT LONG MARCH · 60 EPISODES · 2026</div>
   <div class="hero-scroll" aria-hidden="true">向下</div>
@@ -453,6 +470,7 @@ def render_footer():
         <p class="footer-dl-kicker">下载</p>
         <h3>下载这份文档</h3>
         <p>全文 HTML 含全部剧照；台词明细为纯文字版，适合打印和引用。</p>
+        {repo_link("repo-link footer-repo")}
       </div>
       {download_buttons("footer-actions")}
     </div>
@@ -541,6 +559,7 @@ def render_transcript_doc():
     <div class="cover-actions">
       <button class="solid" type="button" onclick="window.print()">打印 / 存为 PDF</button>
       <a href="index.html">返回全文版</a>
+      <a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
     </div>
   </header>
 
@@ -557,6 +576,7 @@ def render_transcript_doc():
     <p>这份文件是《伟大的长征》会议台词的纯文字整理，不是剧集官方台本。带引号并标“剧”的，是分集剧情或剧照字幕中出现的剧集原话；标“纪要”的，是按剧情整理的发言要点；标“史料”的，引自党史文献。剧集台本未公开，逐字台词请以剧集为准。</p>
     <p>部分会议在剧中只有一两句台词或一个过场，发言明细按剧中呈现整理，未虚构对白；会议时间、地点、在场与决议参考公开党史资料核对。若你手上有更准确的剧集字幕，这份文档可以继续校对。</p>
     <p>{esc(SOURCE_NOTE)}</p>
+    <p>项目仓库：<a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">{REPO_NAME}</a></p>
     <h2>主要来源</h2>
     {sources}
     <p style="margin-top:22px">整理：Claude · {esc(META["compiled"])} · 单文件纯文字版</p>

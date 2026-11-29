@@ -585,10 +585,19 @@ body.lb-open{overflow:hidden!important}
 .hero-actions .dl-btn span{color:rgba(239,230,212,.44)}
 .hero-actions .dl-btn:hover{background:rgba(156,43,32,.88);border-color:rgba(156,43,32,.88);color:#F8F0DE}
 .hero-actions .dl-btn:hover span{color:rgba(248,240,222,.68)}
+.repo-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding-bottom:2px;text-decoration:none;border:0;border-bottom:1px solid rgba(239,230,212,.18);font-family:var(--sans);font-size:10px;letter-spacing:.08em;color:rgba(239,230,212,.66);line-height:1.6;transition:color .25s,border-color .25s}
+.repo-link svg{width:14px;height:14px;flex:none;opacity:.8}
+.repo-link span{white-space:nowrap}
+.repo-link em{font-style:normal;font-size:9px;letter-spacing:.02em;color:rgba(239,230,212,.36)}
+.repo-link i{font-style:normal;color:var(--gold);font-size:11px}
+.repo-link:hover{color:#F4EBD8;border-bottom-color:rgba(169,129,75,.65)}
+.repo-link:hover svg{opacity:1}
+.hero-repo{margin-top:17px}
+.footer-repo{margin-top:16px}
 .footer-dl{display:flex;justify-content:space-between;align-items:flex-end;gap:36px;flex-wrap:wrap;margin-top:34px}
 .footer-dl-kicker{font-size:9px;letter-spacing:.30em;color:var(--gold);margin:0 0 8px}
 .footer-dl-copy h3{font-family:var(--serif);font-size:25px;letter-spacing:.10em;color:#F4EBD8;margin:0 0 8px;font-weight:400}
-.footer-dl-copy p:last-child{max-width:430px;font-size:10.5px;line-height:1.9;color:rgba(239,230,212,.38);margin:0}
+.footer-dl-copy p:not(.footer-dl-kicker){max-width:430px;font-size:10.5px;line-height:1.9;color:rgba(239,230,212,.38);margin:0}
 .footer-actions .dl-btn{border-color:rgba(239,230,212,.24);color:#F1E7D3}
 .footer-actions .dl-btn span{color:rgba(239,230,212,.38)}
 .footer-actions .dl-btn:hover{background:var(--red);border-color:var(--red);color:#F8F0DE}
@@ -606,6 +615,7 @@ body.lb-open{overflow:hidden!important}
   .screen-line.quote .screen-said{font-size:16px}
   .hero-actions{flex-direction:column;align-items:stretch;max-width:280px}
   .hero-actions .dl-btn{width:100%}
+  .repo-link em{display:none}
   .footer-dl{align-items:flex-start}
   .footer-actions{width:100%;flex-direction:column}
   .footer-actions .dl-btn{width:100%}
