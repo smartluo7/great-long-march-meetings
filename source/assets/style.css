@@ -399,8 +399,8 @@ a.tl-item:hover .tl-title{color:var(--red)}
 
 /* ---------------- reveal ---------------- */
 @media (prefers-reduced-motion:no-preference){
-  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
-  .reveal.in{opacity:1;transform:none}
+  .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+  .js .reveal.in{opacity:1;transform:none}
 }
 
 /* ---------------- responsive ---------------- */
@@ -495,6 +495,22 @@ a.tl-item:hover .tl-title{color:var(--red)}
   .footer{padding:58px 0 38px}
   .footer-title{font-size:24px}
   .footer-top{gap:24px}
+
+  /* 手机优先保证内容可见、跳转干脆 */
+  html{scroll-behavior:auto}
+  body::before{display:none}
+  .topbar{backdrop-filter:none;background:var(--paper)}
+  .hero-bg{filter:grayscale(1) brightness(.40) contrast(1.1);transform:none}
+  .act-bg{filter:none;opacity:.26}
+  .still img{filter:none}
+  .act{margin-top:64px;padding:48px 0 42px}
+  .act-title{font-size:clamp(46px,15vw,64px);letter-spacing:.10em;margin-bottom:14px}
+  .act-range{margin-bottom:16px}
+  .act-lead{font-size:14.5px;line-height:1.9}
+  .act-count{position:static;display:flex;align-items:baseline;gap:8px;margin:18px 0 0;text-align:left;font-size:10px;letter-spacing:.18em;color:rgba(239,230,212,.38)}
+  .act-count b{font-size:32px;margin:0;vertical-align:0}
+  .chapter{padding-top:56px}
+  .js .reveal{opacity:1!important;transform:none!important;transition:none!important}
 }
 
 /* ---------------- transcript tabs ---------------- */

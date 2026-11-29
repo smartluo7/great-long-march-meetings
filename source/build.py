@@ -253,7 +253,7 @@ def render_series():
     <p class="kicker">剧集档案</p>
     <div class="series-grid">
       <figure class="poster reveal">
-        <img src="{data_uri("img/poster_270.jpg")}" alt="《伟大的长征》官方海报" title="点击放大">
+        <img src="{data_uri("img/poster_270.jpg")}" alt="《伟大的长征》官方海报" title="点击放大" loading="lazy" decoding="async">
         <figcaption>官方海报</figcaption>
       </figure>
       <div class="reveal">
@@ -316,7 +316,7 @@ def render_chapter(c, prev_c, next_c):
   <div class="said">{text}{note}</div>
 </div>''')
     gallery = "".join(
-        f'''<figure class="still"><img src="{still_uri(s["f"])}" alt="{esc(s["cap"])}" title="点击放大"><figcaption><b>剧照</b>{esc(s["cap"])}</figcaption></figure>'''
+        f'''<figure class="still"><img src="{still_uri(s["f"])}" alt="{esc(s["cap"])}" title="点击放大" loading="lazy" decoding="async"><figcaption><b>剧照</b>{esc(s["cap"])}</figcaption></figure>'''
         for s in c["stills"])
     gclass = {2: "g2", 3: "g3", 4: "g4"}.get(len(c["stills"]), "g2")
     prev_link = ""

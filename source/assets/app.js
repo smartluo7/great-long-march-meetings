@@ -207,6 +207,19 @@
   var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   if ('IntersectionObserver' in window && reveals.length &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var revealVisible = function () {
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      reveals.forEach(function (el) {
+        if (el.classList.contains('in')) return;
+        var r = el.getBoundingClientRect();
+        if (r.top < vh * 1.2 && r.bottom > -vh * 0.2) el.classList.add('in');
+      });
+    };
+
+    /* 先用 .js 开启隐藏态，再把首屏元素同步标记出来，避免无脚本时空白 */
+    document.documentElement.classList.add('js');
+    revealVisible();
+
     var rio = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) {
@@ -216,7 +229,22 @@
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     reveals.forEach(function (el) { rio.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('in'); });
+
+    /* 快速滚动或 Safari 回调延迟时的兜底，保证内容不会长期停在透明态 */
+    var revealTimer = null;
+    var revealLater = function () {
+      if (revealTimer) return;
+      revealTimer = setTimeout(function () {
+        revealTimer = null;
+        revealVisible();
+      }, 160);
+    };
+    window.addEventListener('scroll', revealLater, { passive: true });
+    window.addEventListener('resize', revealLater);
+    window.addEventListener('load', revealVisible);
+    window.addEventListener('pageshow', revealVisible);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) revealVisible();
+    });
   }
 })();
