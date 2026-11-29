@@ -28,6 +28,7 @@ for _c in CHAPTERS:
 assert len(CHAPTERS) == 24, len(CHAPTERS)
 DETAIL_COUNT = sum(len([l for l in c["detail"] if l.get("k") != "history"]) for c in CHAPTERS)
 SUB_COUNT = sum(len(c["subs"]) for c in CHAPTERS)
+SUB_CUE_COUNT = sum(sum(r.get("n", 1) for r in c["subs"]) for c in CHAPTERS)
 
 REPO_URL = "https://github.com/smartluo7/great-long-march-meetings"
 REPO_NAME = "smartluo7/great-long-march-meetings"
@@ -178,18 +179,41 @@ def subs_range_text(rows):
     return " · ".join(parts)
 
 
+SPEAKER_ALIASES = {
+    "画外音": "旁白", "画外": "旁白", "解说": "旁白", "旁白/画外音": "旁白",
+    "群声": "众人", "众声": "众人", "众人（齐声）": "众人", "齐声": "众人",
+    "与会者": "会场", "与会人员": "会场", "会议": "会场",
+}
+
+
+def normalize_speaker(sp):
+    sp = (sp or "").strip()
+    return SPEAKER_ALIASES.get(sp, sp or "未标明")
+
+
+def subs_time_label(c, r):
+    eps = sorted({x.get("e") for x in (c.get("subs") or []) if x.get("e")})
+    prefix = f'第{r["e"]}集 ' if len(eps) > 1 else ""
+    return prefix + fmt_ms(r["ms"])
+
+
 def render_subs(c):
     rows = c.get("subs") or []
     if not rows:
         return '<div class="screen"><p class="screen-hint">本场暂无字幕节选。</p></div>'
     meta = subs_range_text(rows)
-    lis = "".join(
-        f'<li><span class="sub-time">{fmt_ms(r["ms"])}</span><span class="sub-text">{esc(r["t"])}</span></li>'
-        for r in rows)
+    blocks = []
+    for r in rows:
+        sp = normalize_speaker(r.get("sp"))
+        cls = " narration" if sp == "旁白" else (" crowd" if sp == "众人" else (" meta" if sp in ("会场", "未标明") else ""))
+        blocks.append(f'''<div class="script-block{cls}">
+  <div class="script-who"><span class="script-name">{esc(sp)}</span><span class="script-time">{subs_time_label(c, r)}</span></div>
+  <p class="script-said">{esc(r["t"])}</p>
+</div>''')
     return f'''<div class="screen screen-subs">
-  <div class="screen-meta"><span>字幕原文 · {meta}</span><span>节选</span></div>
-  <p class="screen-hint">按剧集字幕摘录，保留会议戏的原始对白与旁白；字幕轨不带人名，未逐句标注说话人。</p>
-  <ol class="sub-list">{lis}</ol>
+  <div class="screen-meta"><span>台词原文 · {meta}</span><span>字幕节选</span></div>
+  <p class="screen-hint">按剧情上下文标注发言人，并把字幕碎句合并成台词段落；字幕轨本身不带人名，旁白标“旁白”，群声标“众人”。</p>
+  <div class="script">{''.join(blocks)}</div>
   <p class="sub-source">字幕来源：剧集 1080p WEB-DL 内嵌简体中文字幕轨。仅作评论、研究与对照之用。</p>
 </div>'''
 
@@ -198,13 +222,18 @@ def render_subs_text(c):
     rows = c.get("subs") or []
     if not rows:
         return ""
-    lis = "".join(
-        f'<li><span class="s-time">{fmt_ms(r["ms"])}</span><span class="s-text">{esc(r["t"])}</span></li>'
-        for r in rows)
+    blocks = []
+    for r in rows:
+        sp = normalize_speaker(r.get("sp"))
+        cls = " narration" if sp == "旁白" else (" crowd" if sp == "众人" else (" meta" if sp in ("会场", "未标明") else ""))
+        blocks.append(f'''<div class="s-block{cls}">
+  <div class="s-who"><span class="s-speaker">{esc(sp)}</span><span class="s-time">{subs_time_label(c, r)}</span></div>
+  <p class="s-said">{esc(r["t"])}</p>
+</div>''')
     return f'''<div class="m-subs">
-  <h3>字幕原文（节选）</h3>
-  <p class="m-subnote">{subs_range_text(rows)} · 按剧集字幕摘录；字幕轨不带人名，未逐句标注说话人。</p>
-  <ol class="s-list">{lis}</ol>
+  <h3>台词原文（字幕节选）</h3>
+  <p class="m-subnote">{subs_range_text(rows)} · 按剧情上下文标注发言人，碎句已合并为台词段落；字幕轨本身不带人名。</p>
+  <div class="s-script">{''.join(blocks)}</div>
 </div>'''
 
 
@@ -240,7 +269,7 @@ def render_hero():
       <div class="hero-seal" aria-hidden="true"><span>会</span><span>议</span><span>全</span><span>录</span></div>
       <div>
         <h2>所有开会的戏</h2>
-        <p>24 场会议 · 台词原文 / 纪要 / 明细 · 剧照索引</p>
+        <p>24 场会议 · 纪要 / 明细 / 台词原文 · 剧照索引</p>
       </div>
     </div>
     {download_buttons("hero-actions")}
@@ -375,9 +404,9 @@ def render_chapter(c, prev_c, next_c):
         next_link = f'<a class="next" href="#{next_c["id"]}"><span>下一场</span>{next_c["no"]} · {esc(next_c["name"])}</a>'
     cid = c["id"]
     tabs = f'''<div class="t-tabs" role="tablist" aria-label="台词视图">
-      <button class="t-tab is-active" type="button" role="tab" id="tab-{cid}-subs" aria-controls="pane-{cid}-subs" aria-selected="true" data-tab="subs">字幕原文</button>
+      <button class="t-tab is-active" type="button" role="tab" id="tab-{cid}-summary" aria-controls="pane-{cid}-summary" aria-selected="true" data-tab="summary">台词纪要</button>
       <button class="t-tab" type="button" role="tab" id="tab-{cid}-detail" aria-controls="pane-{cid}-detail" aria-selected="false" tabindex="-1" data-tab="detail">逐场明细</button>
-      <button class="t-tab" type="button" role="tab" id="tab-{cid}-summary" aria-controls="pane-{cid}-summary" aria-selected="false" tabindex="-1" data-tab="summary">台词纪要</button>
+      <button class="t-tab" type="button" role="tab" id="tab-{cid}-subs" aria-controls="pane-{cid}-subs" aria-selected="false" tabindex="-1" data-tab="subs">台词原文</button>
     </div>'''
     return f'''<section class="chapter" id="{cid}">
   <div class="wrap">
@@ -393,17 +422,17 @@ def render_chapter(c, prev_c, next_c):
     <div class="scene reveal">{scene}</div>
     <div class="transcript reveal" data-transcript>
       <div class="t-head">
-        <div class="t-title"><h3>台词 · TRANSCRIPT</h3><span>字幕=字幕原文 · 剧=剧集原话 · 纪要=发言转述 · 场面=镜头动作 · 史料=党史引文</span></div>
+        <div class="t-title"><h3>台词 · TRANSCRIPT</h3><span>纪要=发言转述 · 明细=逐场展开 · 台词=字幕原文 · 剧=剧集原话 · 史料=党史引文</span></div>
         {tabs}
       </div>
-      <div class="t-pane is-active" id="pane-{cid}-subs" data-pane="subs" role="tabpanel" aria-labelledby="tab-{cid}-subs">
-        {render_subs(c)}
+      <div class="t-pane is-active" id="pane-{cid}-summary" data-pane="summary" role="tabpanel" aria-labelledby="tab-{cid}-summary">
+        <div class="t-body">{''.join(lines)}</div>
       </div>
       <div class="t-pane" id="pane-{cid}-detail" data-pane="detail" role="tabpanel" aria-labelledby="tab-{cid}-detail" hidden>
         {render_detail(c)}
       </div>
-      <div class="t-pane" id="pane-{cid}-summary" data-pane="summary" role="tabpanel" aria-labelledby="tab-{cid}-summary" hidden>
-        <div class="t-body">{''.join(lines)}</div>
+      <div class="t-pane" id="pane-{cid}-subs" data-pane="subs" role="tabpanel" aria-labelledby="tab-{cid}-subs" hidden>
+        {render_subs(c)}
       </div>
     </div>
     <div class="gallery {gclass} reveal">{gallery}</div>
@@ -497,8 +526,8 @@ def render_sources():
     <div class="sources">{items}</div>
     <div class="method">
       <h3>整理方法</h3>
-      <p>先按六十集分集剧情逐集标出会议场景，确定“第几集、谁在场、争论什么”；再用剧照字幕核对关键台词；最后用党史资料核对会议时间、地点、参会人与决议。三者不一致时，以史实为准，并在“史实坐标”中注明。</p>
-      <p>台词分四类：带引号并标“剧”的，是分集剧情或剧照字幕中出现的剧集原话；标“纪要”的，是按剧情整理的发言转述；标“场面”的，是镜头里的动作与场面；标“史料”的，引自党史文献。剧集台本未公开，逐字台词请以剧集为准。</p>
+      <p>先按六十集分集剧情逐集标出会议场景，确定“第几集、谁在场、争论什么”；再摘录剧集内嵌字幕轨中会议戏的对白，按剧情上下文标注发言人并合并碎句；最后用党史资料核对会议时间、地点、参会人与决议。三者不一致时，以史实为准，并在“史实坐标”中注明。</p>
+      <p>台词分五类：标“台词”的，是剧集内嵌字幕轨的原文节选，已按发言人合并成段落；带引号并标“剧”的，是分集剧情或剧照字幕中出现的剧集原话；标“纪要”的，是按剧情整理的发言转述；标“场面”的，是镜头里的动作与场面；标“史料”的，引自党史文献。剧集台本未公开，逐字台词请以剧集为准。</p>
       <p>部分会议在剧中只有一两句台词或一个过场，档案卡中的“在场”按史实补全；剧集为文艺创作，人物、台词与细节有艺术加工。若你手上有剧集字幕或更准确的资料，这份文档可以继续校对。</p>
     </div>
     <p class="disclaimer">{esc(SOURCE_NOTE)}</p>
@@ -589,7 +618,7 @@ def render_transcript_doc():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>伟大的长征 · 会议字幕与明细</title>
+<title>伟大的长征 · 会议台词与明细</title>
 <meta name="description" content="《伟大的长征》24 场会议台词明细，纯文字单文件，可打印。">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%239C2B20'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23F4EEE2' font-family='serif'%3E%E5%8F%B0%3C/text%3E%3C/svg%3E">
@@ -600,11 +629,11 @@ def render_transcript_doc():
   <header class="cover">
     <p class="cover-kicker">THE GREAT LONG MARCH · TRANSCRIPT · 1934—1937</p>
     <h1>伟大的长征</h1>
-    <h2>会议字幕与明细</h2>
-    <p class="cover-lead">二十四场会议，按剧中时间顺序整理。每一场保留会议档案、会议进程、逐条发言与会议决定；{SUB_COUNT} 条字幕原文按剧中顺序摘录，{DETAIL_COUNT} 条逐场明细按报告、交锋、表决和会后展开。纯文字排版，不含剧照，便于阅读、打印与引用。</p>
+    <h2>会议台词与明细</h2>
+    <p class="cover-lead">二十四场会议，按剧中时间顺序整理。每一场保留会议档案、会议进程、逐条发言与会议决定；{SUB_CUE_COUNT} 条字幕整理为 {SUB_COUNT} 段带发言人的台词，{DETAIL_COUNT} 条逐场明细按报告、交锋、表决和会后展开。纯文字排版，不含剧照，便于阅读、打印与引用。</p>
     <div class="cover-meta">
       <span><b>24</b> 场会议</span>
-      <span><b>{SUB_COUNT}</b> 条字幕</span>
+      <span><b>{SUB_COUNT}</b> 段台词</span>
       <span><b>{DETAIL_COUNT}</b> 条明细</span>
       <span><b>60</b> 集剧集</span>
       <span><b>1934.1—1937.1</b></span>
@@ -619,7 +648,7 @@ def render_transcript_doc():
 
   <nav class="toc" id="toc">
     <h2>目录</h2>
-    <p>点击任意一场，跳到该场明细。文中“字幕”为剧集字幕原文节选，“剧”为其他可核对的短引文，“纪要”为按会议进程整理的发言转述，“场面”为镜头动作，“史料”引自党史文献。</p>
+    <p>点击任意一场，跳到该场明细。文中“字幕”为剧集字幕原文节选并经合并，“剧”为其他可核对的短引文，“纪要”为按会议进程整理的发言转述，“场面”为镜头动作，“史料”引自党史文献。</p>
     <ol class="toc-list">{toc}</ol>
   </nav>
 
@@ -627,7 +656,7 @@ def render_transcript_doc():
 
   <footer class="colophon">
     <h2>整理说明</h2>
-    <p>这份文件是《伟大的长征》会议台词的纯文字整理，不是剧集官方台本。标“字幕”的，是剧集 1080p WEB-DL 内嵌简体中文字幕轨的原文节选；标“剧”的，是其他可核对的短引文；标“纪要”的，是按剧情整理的发言转述；标“场面”的，是镜头里的动作与场面；标“史料”的，引自党史文献。字幕为节选，未收录全剧台词；字幕轨不带人名，未逐句标注说话人。</p>
+    <p>这份文件是《伟大的长征》会议台词的纯文字整理，不是剧集官方台本。标“字幕/台词”的，是剧集 1080p WEB-DL 内嵌简体中文字幕轨的原文节选，已按发言人合并成段落；标“剧”的，是其他可核对的短引文；标“纪要”的，是按剧情整理的发言转述；标“场面”的，是镜头里的动作与场面；标“史料”的，引自党史文献。字幕为节选，未收录全剧台词；字幕轨本身不带人名，发言人按剧情上下文标注，旁白标“旁白”。</p>
     <p>部分会议在剧中以旁白带过，字幕节选会保留这些旁白；也有部分会议只呈现一两句台词或一个过场，明细按剧中呈现整理，未虚构对白。会议时间、地点、在场与决议参考公开党史资料核对。</p>
     <p>{esc(SOURCE_NOTE)}</p>
     <p>项目仓库：<a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">{REPO_NAME}</a></p>
@@ -661,7 +690,7 @@ def build():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>伟大的长征 · 会议全录</title>
-<meta name="description" content="《伟大的长征》24 场会议场景全录：档案、字幕原文节选、台词纪要、逐场明细、剧照与史实对照。">
+<meta name="description" content="《伟大的长征》24 场会议场景全录：档案、台词纪要、逐场明细、台词原文（字幕节选，带发言人）、剧照与史实对照。">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="{favicon}">
 <style>{css}</style>

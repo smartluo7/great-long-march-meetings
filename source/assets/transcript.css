@@ -97,10 +97,18 @@ a:hover{border-bottom-color:var(--red)}
 .m-subs{margin:30px 0 0;padding-top:18px;border-top:1px solid var(--line)}
 .m-subs h3{font-size:10px;letter-spacing:.24em;color:#7D5B2E;margin:0 0 6px;font-weight:400}
 .m-subnote{font-size:10px;line-height:1.8;color:var(--muted);margin:0 0 10px}
-.s-list{list-style:none;margin:0;padding:0}
-.s-list li{display:grid;grid-template-columns:52px 1fr;gap:14px;padding:5px 0;border-bottom:1px solid var(--line-soft)}
-.s-time{font-size:9px;letter-spacing:.08em;color:#8A6A3E;font-variant-numeric:tabular-nums;padding-top:4px}
-.s-text{font-size:12.5px;line-height:1.9;color:var(--ink)}
+.s-script{border-top:1px solid var(--line)}
+.s-block{display:grid;grid-template-columns:100px 1fr;gap:16px;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.s-who{padding-top:2px}
+.s-speaker{display:block;font-family:var(--serif);font-size:13px;line-height:1.5;color:#7D5B2E}
+.s-time{display:block;margin-top:3px;font-size:8.5px;letter-spacing:.08em;color:#8A6A3E;font-variant-numeric:tabular-nums}
+.s-said{margin:0;font-size:12.5px;line-height:1.95;color:var(--ink)}
+.s-block.narration .s-speaker{color:var(--muted);font-style:italic}
+.s-block.narration .s-said{color:var(--muted)}
+.s-block.crowd .s-speaker{color:var(--muted)}
+.s-block.crowd .s-said{color:var(--ink-soft)}
+.s-block.meta .s-speaker{color:var(--muted);font-style:italic}
+.s-block.meta .s-said{color:var(--muted)}
 .m-after{font-size:12px;line-height:1.95;color:var(--muted);margin:26px 0 0;padding-left:14px;border-left:1px solid var(--line)}
 
 /* colophon */
@@ -122,7 +130,7 @@ a:hover{border-bottom-color:var(--red)}
   .toc{break-after:page}
   .meeting{padding:8mm 0;break-before:page}
   .meeting h2{font-size:22pt}
-  .t-line{break-inside:avoid}
+  .t-line,.s-block{break-inside:avoid}
   .t-phase{color:#555;break-after:avoid}
   a{color:#000;border-bottom:0}
 }
@@ -136,7 +144,9 @@ a:hover{border-bottom-color:var(--red)}
   .meeting{padding:48px 0 40px}
   .m-meta div{grid-template-columns:64px 1fr}
   .t-line{grid-template-columns:1fr;gap:4px;padding:13px 0}
-  .s-list li{grid-template-columns:42px 1fr;gap:10px}
+  .s-block{grid-template-columns:1fr;gap:3px;padding:9px 0}
+  .s-who{display:flex;align-items:baseline;gap:10px}
+  .s-time{margin-top:0}
   .t-cue{flex-direction:row;align-items:baseline;gap:8px}
   .t-no{min-width:20px}
   .t-said{font-size:13.5px}
