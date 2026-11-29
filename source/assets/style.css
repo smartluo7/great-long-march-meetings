@@ -510,6 +510,8 @@ a.tl-item:hover .tl-title{color:var(--red)}
   .act-count{position:static;display:flex;align-items:baseline;gap:8px;margin:18px 0 0;text-align:left;font-size:10px;letter-spacing:.18em;color:rgba(239,230,212,.38)}
   .act-count b{font-size:32px;margin:0;vertical-align:0}
   .chapter{padding-top:56px}
+  .t-tabs{width:100%}
+  .t-tab{flex:1;display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px;text-align:center}
   .js .reveal{opacity:1!important;transform:none!important;transition:none!important}
 }
 
