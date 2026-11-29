@@ -4,8 +4,8 @@
 
 《伟大的长征》（2026，60 集）中 24 场“开会的戏”的整理：会议档案、台词纪要、台词明细、剧照与史实对照。
 
-- 全文版：`index.html`（单文件，52 张剧照内嵌）
-- 纯文字台词版：`transcript.html`
+- 全文版：`index.html`（单文件，52 张剧照内嵌；[在线打开](https://smartluo7.github.io/great-long-march-meetings/)）
+- 纯文字台词版：`transcript.html`（[在线打开](https://smartluo7.github.io/great-long-march-meetings/transcript.html)）
 - 中文文件名版本：`伟大的长征·会议全录.html`、`伟大的长征·台词明细.html`
 
 ## 内容
