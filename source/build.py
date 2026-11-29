@@ -97,7 +97,7 @@ def line_parts(l):
     cls = LINE_CLASS.get(kind, "summary")
     tag = LINE_TAG.get(kind, "纪要")
     text = esc(l["t"])
-    if kind == "history":
+    if kind in ("quote", "history"):
         text = "“" + text + "”"
     note = f'<span class="lnote">{esc(l["note"])}</span>' if l.get("note") else ""
     return kind, cls, tag, text, note

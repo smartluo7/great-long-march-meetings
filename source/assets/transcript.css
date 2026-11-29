@@ -83,8 +83,6 @@ a:hover{border-bottom-color:var(--red)}
 .t-tag{font-size:8px;letter-spacing:.16em;color:var(--muted);border:1px solid var(--line);padding:0 4px;line-height:1.6}
 .t-said{font-size:13px;line-height:2;color:var(--ink-soft)}
 .t-line.quote .t-said{font-family:var(--serif);font-size:17px;line-height:1.95;color:var(--ink)}
-.t-line.quote .t-said::before{content:"“";color:var(--red)}
-.t-line.quote .t-said::after{content:"”";color:var(--red)}
 .t-note{display:block;font-size:9.5px;letter-spacing:.06em;color:var(--muted);margin-top:5px}
 .t-history{margin:24px 0 0;padding:16px 18px;background:rgba(169,129,75,.07);border-left:2px solid var(--gold)}
 .t-history h3{font-size:9px;letter-spacing:.26em;color:#7D5B2E;margin:0 0 7px;font-weight:400}
