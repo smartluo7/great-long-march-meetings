@@ -19,12 +19,15 @@ from content_ch_c import CHAPTERS_C
 from content_ch_d import CHAPTERS_D
 from content_appendix import EXTRA_MEETINGS
 from content_detail import DETAIL
+from content_subs import SUBS
 
 CHAPTERS = CHAPTERS_A + CHAPTERS_B + CHAPTERS_C + CHAPTERS_D
 for _c in CHAPTERS:
     _c["detail"] = DETAIL.get(_c["id"], [])
+    _c["subs"] = SUBS.get(_c["id"], [])
 assert len(CHAPTERS) == 24, len(CHAPTERS)
 DETAIL_COUNT = sum(len([l for l in c["detail"] if l.get("k") != "history"]) for c in CHAPTERS)
+SUB_COUNT = sum(len(c["subs"]) for c in CHAPTERS)
 
 REPO_URL = "https://github.com/smartluo7/great-long-march-meetings"
 REPO_NAME = "smartluo7/great-long-march-meetings"
@@ -160,6 +163,51 @@ def render_detail(c):
 </div>'''
 
 
+def fmt_ms(ms):
+    return "%d:%02d" % (ms // 60000, ms // 1000 % 60)
+
+
+def subs_range_text(rows):
+    groups = {}
+    for r in rows:
+        groups.setdefault(r["e"], []).append(r["ms"])
+    parts = []
+    for ep in sorted(groups):
+        ms = groups[ep]
+        parts.append(f'第 {ep} 集 {fmt_ms(min(ms))}–{fmt_ms(max(ms))}')
+    return " · ".join(parts)
+
+
+def render_subs(c):
+    rows = c.get("subs") or []
+    if not rows:
+        return '<div class="screen"><p class="screen-hint">本场暂无字幕节选。</p></div>'
+    meta = subs_range_text(rows)
+    lis = "".join(
+        f'<li><span class="sub-time">{fmt_ms(r["ms"])}</span><span class="sub-text">{esc(r["t"])}</span></li>'
+        for r in rows)
+    return f'''<div class="screen screen-subs">
+  <div class="screen-meta"><span>字幕原文 · {meta}</span><span>节选</span></div>
+  <p class="screen-hint">按剧集字幕摘录，保留会议戏的原始对白与旁白；字幕轨不带人名，未逐句标注说话人。</p>
+  <ol class="sub-list">{lis}</ol>
+  <p class="sub-source">字幕来源：剧集 1080p WEB-DL 内嵌简体中文字幕轨。仅作评论、研究与对照之用。</p>
+</div>'''
+
+
+def render_subs_text(c):
+    rows = c.get("subs") or []
+    if not rows:
+        return ""
+    lis = "".join(
+        f'<li><span class="s-time">{fmt_ms(r["ms"])}</span><span class="s-text">{esc(r["t"])}</span></li>'
+        for r in rows)
+    return f'''<div class="m-subs">
+  <h3>字幕原文（节选）</h3>
+  <p class="m-subnote">{subs_range_text(rows)} · 按剧集字幕摘录；字幕轨不带人名，未逐句标注说话人。</p>
+  <ol class="s-list">{lis}</ol>
+</div>'''
+
+
 # ---------------------------------------------------------------- fragments
 def render_nav():
     out = ['<nav class="side-nav" aria-label="章节导航">',
@@ -192,7 +240,7 @@ def render_hero():
       <div class="hero-seal" aria-hidden="true"><span>会</span><span>议</span><span>全</span><span>录</span></div>
       <div>
         <h2>所有开会的戏</h2>
-        <p>24 场会议 · 台词纪要 / 明细 · 剧照索引</p>
+        <p>24 场会议 · 台词原文 / 纪要 / 明细 · 剧照索引</p>
       </div>
     </div>
     {download_buttons("hero-actions")}
@@ -327,7 +375,8 @@ def render_chapter(c, prev_c, next_c):
         next_link = f'<a class="next" href="#{next_c["id"]}"><span>下一场</span>{next_c["no"]} · {esc(next_c["name"])}</a>'
     cid = c["id"]
     tabs = f'''<div class="t-tabs" role="tablist" aria-label="台词视图">
-      <button class="t-tab is-active" type="button" role="tab" id="tab-{cid}-detail" aria-controls="pane-{cid}-detail" aria-selected="true" data-tab="detail">逐场明细</button>
+      <button class="t-tab is-active" type="button" role="tab" id="tab-{cid}-subs" aria-controls="pane-{cid}-subs" aria-selected="true" data-tab="subs">字幕原文</button>
+      <button class="t-tab" type="button" role="tab" id="tab-{cid}-detail" aria-controls="pane-{cid}-detail" aria-selected="false" tabindex="-1" data-tab="detail">逐场明细</button>
       <button class="t-tab" type="button" role="tab" id="tab-{cid}-summary" aria-controls="pane-{cid}-summary" aria-selected="false" tabindex="-1" data-tab="summary">台词纪要</button>
     </div>'''
     return f'''<section class="chapter" id="{cid}">
@@ -344,10 +393,13 @@ def render_chapter(c, prev_c, next_c):
     <div class="scene reveal">{scene}</div>
     <div class="transcript reveal" data-transcript>
       <div class="t-head">
-        <div class="t-title"><h3>台词 · TRANSCRIPT</h3><span>剧=剧集原话 · 纪要=发言转述 · 场面=镜头动作 · 史料=党史引文</span></div>
+        <div class="t-title"><h3>台词 · TRANSCRIPT</h3><span>字幕=字幕原文 · 剧=剧集原话 · 纪要=发言转述 · 场面=镜头动作 · 史料=党史引文</span></div>
         {tabs}
       </div>
-      <div class="t-pane is-active" id="pane-{cid}-detail" data-pane="detail" role="tabpanel" aria-labelledby="tab-{cid}-detail">
+      <div class="t-pane is-active" id="pane-{cid}-subs" data-pane="subs" role="tabpanel" aria-labelledby="tab-{cid}-subs">
+        {render_subs(c)}
+      </div>
+      <div class="t-pane" id="pane-{cid}-detail" data-pane="detail" role="tabpanel" aria-labelledby="tab-{cid}-detail" hidden>
         {render_detail(c)}
       </div>
       <div class="t-pane" id="pane-{cid}-summary" data-pane="summary" role="tabpanel" aria-labelledby="tab-{cid}-summary" hidden>
@@ -477,7 +529,7 @@ def render_footer():
     <div class="footer-dl-rule"></div>
     <div class="footer-foot">
       <span>整理：Claude · {esc(META["compiled"])}</span>
-      <span>剧照版权归中央广播电视总台及剧方所有 · 仅供个人学习交流</span>
+      <span>剧照与字幕版权归中央广播电视总台及剧方所有 · 字幕为节选，仅供评论、研究与对照</span>
       <a href="#top">回到开头 ↑</a>
     </div>
   </div>
@@ -525,6 +577,7 @@ def render_transcript_doc():
   <p class="m-decision"><b>会议决定</b>{esc(c["decision"])}</p>
   <p class="m-context"><b>剧情</b>　{esc(c["scene"][0])}</p>
   <ol class="t-list">{''.join(rows)}</ol>
+  {render_subs_text(c)}
   {after}
   {hist}
 </section>''')
@@ -536,7 +589,7 @@ def render_transcript_doc():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>伟大的长征 · 会议台词明细</title>
+<title>伟大的长征 · 会议字幕与明细</title>
 <meta name="description" content="《伟大的长征》24 场会议台词明细，纯文字单文件，可打印。">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%239C2B20'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23F4EEE2' font-family='serif'%3E%E5%8F%B0%3C/text%3E%3C/svg%3E">
@@ -547,10 +600,11 @@ def render_transcript_doc():
   <header class="cover">
     <p class="cover-kicker">THE GREAT LONG MARCH · TRANSCRIPT · 1934—1937</p>
     <h1>伟大的长征</h1>
-    <h2>会议台词明细</h2>
-    <p class="cover-lead">二十四场会议，按剧中时间顺序整理。每一场保留会议档案、会议进程、逐条发言与会议决定；{DETAIL_COUNT} 条逐场明细按报告、交锋、表决和会后展开。纯文字排版，不含剧照，便于阅读、打印与引用。</p>
+    <h2>会议字幕与明细</h2>
+    <p class="cover-lead">二十四场会议，按剧中时间顺序整理。每一场保留会议档案、会议进程、逐条发言与会议决定；{SUB_COUNT} 条字幕原文按剧中顺序摘录，{DETAIL_COUNT} 条逐场明细按报告、交锋、表决和会后展开。纯文字排版，不含剧照，便于阅读、打印与引用。</p>
     <div class="cover-meta">
       <span><b>24</b> 场会议</span>
+      <span><b>{SUB_COUNT}</b> 条字幕</span>
       <span><b>{DETAIL_COUNT}</b> 条明细</span>
       <span><b>60</b> 集剧集</span>
       <span><b>1934.1—1937.1</b></span>
@@ -565,7 +619,7 @@ def render_transcript_doc():
 
   <nav class="toc" id="toc">
     <h2>目录</h2>
-    <p>点击任意一场，跳到该场明细。文中“剧”为剧集原话，“纪要”为按会议进程整理的发言转述，“场面”为镜头动作，“史料”引自党史文献。</p>
+    <p>点击任意一场，跳到该场明细。文中“字幕”为剧集字幕原文节选，“剧”为其他可核对的短引文，“纪要”为按会议进程整理的发言转述，“场面”为镜头动作，“史料”引自党史文献。</p>
     <ol class="toc-list">{toc}</ol>
   </nav>
 
@@ -573,8 +627,8 @@ def render_transcript_doc():
 
   <footer class="colophon">
     <h2>整理说明</h2>
-    <p>这份文件是《伟大的长征》会议台词的纯文字整理，不是剧集官方台本。带引号并标“剧”的，是分集剧情或剧照字幕中出现的剧集原话；标“纪要”的，是按剧情整理的发言转述；标“场面”的，是镜头里的动作与场面；标“史料”的，引自党史文献。剧集台本未公开，逐字台词请以剧集为准。</p>
-    <p>部分会议在剧中只有一两句台词或一个过场，发言明细按剧中呈现整理，未虚构对白；会议时间、地点、在场与决议参考公开党史资料核对。若你手上有更准确的剧集字幕，这份文档可以继续校对。</p>
+    <p>这份文件是《伟大的长征》会议台词的纯文字整理，不是剧集官方台本。标“字幕”的，是剧集 1080p WEB-DL 内嵌简体中文字幕轨的原文节选；标“剧”的，是其他可核对的短引文；标“纪要”的，是按剧情整理的发言转述；标“场面”的，是镜头里的动作与场面；标“史料”的，引自党史文献。字幕为节选，未收录全剧台词；字幕轨不带人名，未逐句标注说话人。</p>
+    <p>部分会议在剧中以旁白带过，字幕节选会保留这些旁白；也有部分会议只呈现一两句台词或一个过场，明细按剧中呈现整理，未虚构对白。会议时间、地点、在场与决议参考公开党史资料核对。</p>
     <p>{esc(SOURCE_NOTE)}</p>
     <p>项目仓库：<a href="{REPO_URL}" target="_blank" rel="noopener noreferrer">{REPO_NAME}</a></p>
     <h2>主要来源</h2>
@@ -607,7 +661,7 @@ def build():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>伟大的长征 · 会议全录</title>
-<meta name="description" content="《伟大的长征》24 场会议场景全录：档案、台词纪要、台词明细、剧照与史实对照。">
+<meta name="description" content="《伟大的长征》24 场会议场景全录：档案、字幕原文节选、台词纪要、逐场明细、剧照与史实对照。">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="{favicon}">
 <style>{css}</style>
